@@ -1,0 +1,120 @@
+{
+    "id": "4f51e9ad-d9ba-401f-b041-cd0a0915ee83",
+    "task_name": "veriloom/click-click_00",
+    "trial_name": "click_00__m3vDNJC",
+    "trial_uri": "file:///mnt/d/innodata/evidence/click/harbor_runs/click_00/oracle/2026-11-29__16-34-29/click_00__m3vDNJC",
+    "task_id": {
+        "path": "evidence/click/harbor_tasks/click_00"
+    },
+    "source": null,
+    "task_checksum": "f409412e0d20e2aecfe083c577c65ee53a02095c63d1e86f0c4c68642aee79b4",
+    "config": {
+        "task": {
+            "path": "evidence/click/harbor_tasks/click_00",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "click_00__m3vDNJC",
+        "trials_dir": "evidence/click/harbor_runs/click_00/oracle/2026-11-29__16-34-29",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "41ee9979-1544-4b43-9063-56ade89d542b",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-29T16:34:54.568998Z",
+    "finished_at": "2026-11-29T16:35:45.215173Z",
+    "environment_setup": {
+        "started_at": "2026-11-29T16:34:55.806807Z",
+        "finished_at": "2026-11-29T16:35:02.108016Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-29T16:35:02.108107Z",
+        "finished_at": "2026-11-29T16:35:02.108210Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-29T16:35:02.108552Z",
+        "finished_at": "2026-11-29T16:35:02.993406Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-29T16:35:03.604621Z",
+        "finished_at": "2026-11-29T16:35:34.311075Z"
+    },
+    "step_results": null
+}

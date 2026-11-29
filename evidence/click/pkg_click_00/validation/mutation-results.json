@@ -1,0 +1,46 @@
+[
+  {
+    "mutant_id": "MUT-001",
+    "description": "Uses search() instead of match(), allowing matches not at the start of the string.",
+    "fault_type": "operator_inversion",
+    "target_file": "src/click/types.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-002",
+    "description": "Incorrect default error message format.",
+    "fault_type": "value_corruption",
+    "target_file": "src/click/types.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-003",
+    "description": "Fails to convert non-string input to string before matching, causing TypeError for non-string types.",
+    "fault_type": "missing_check",
+    "target_file": "src/click/types.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-004",
+    "description": "Ignores the custom error message provided in the constructor.",
+    "fault_type": "condition_omission",
+    "target_file": "src/click/types.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  }
+]

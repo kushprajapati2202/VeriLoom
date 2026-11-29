@@ -1,0 +1,131 @@
+{
+  "task_id": "click_00",
+  "repository_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "feature_tests_fail_on_original",
+      "status": "passed",
+      "command": "pytest test_regex_type.py -q  # on original code",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "log_path": "logs/feature_tests_fail_on_original.log"
+    },
+    {
+      "name": "feature_tests",
+      "status": "passed",
+      "command": "pytest test_regex_type.py -q  # with reference",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "log_path": "logs/feature_tests.log"
+    },
+    {
+      "name": "regression_tests",
+      "status": "passed",
+      "command": "pytest tests/test_abort_interrupt.py tests/test_arguments.py tests/test_basic.py tests/test_chain.py tests/test_command_decorators.py tests/test_commands.py tests/test_compat.py tests/test_context.py tests/test_custom_classes.py tests/test_defaults.py tests/test_deprecations.py tests/test_exceptions/test_FileError.py tests/test_formatting.py tests/test_imports.py tests/test_info_dict.py tests/test_normalization.py tests/test_options.py tests/test_parser.py tests/test_shell_completion.py tests/test_stream_lifecycle.py tests/test_termui.py tests/test_testing.py tests/test_types/test_Choice.py tests/test_types/test_File.py tests/test_types/test_FloatRange.py tests/test_types/test_FuncParamType.py tests/test_types/test_IntRange.py tests/test_types/test_ParamType.py tests/test_types/test_Path.py tests/test_types/test_convert_type.py tests/test_utils/test_KeepOpenFile.py tests/test_utils/test_LazyFile.py tests/test_utils/test__detect_program_name.py tests/test_utils/test__expand_args.py tests/test_utils/test_confirm.py tests/test_utils/test_echo.py tests/test_utils/test_echo_via_pager.py tests/test_utils/test_format_filename.py tests/test_utils/test_make_default_short_help.py tests/test_utils/test_open_file.py tests/test_utils/test_prompt.py tests/test_utils/test_sentinel.py tests/test_utils/test_style.py -q",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "log_path": "logs/regression_tests.log"
+    },
+    {
+      "name": "spec_clarity",
+      "status": "passed",
+      "command": "assert every tested literal is stated in the task",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "log_path": "logs/spec_clarity.log"
+    }
+  ],
+  "acceptance_coverage": [
+    {
+      "requirement_id": "REQ-001",
+      "criteria_total": 4,
+      "criteria_covered": 4,
+      "test_names": [
+        "test_regex_initialization",
+        "test_regex_name_attribute"
+      ],
+      "status": "fully_covered"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "criteria_total": 4,
+      "criteria_covered": 4,
+      "test_names": [
+        "test_regex_convert_success",
+        "test_regex_convert_failure",
+        "test_regex_convert_none",
+        "test_regex_convert_match_start"
+      ],
+      "status": "fully_covered"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "criteria_total": 3,
+      "criteria_covered": 3,
+      "test_names": [
+        "test_regex_default_error_message",
+        "test_regex_custom_error_message"
+      ],
+      "status": "fully_covered"
+    }
+  ],
+  "mutation_checks": [
+    {
+      "mutant_id": "MUT-001",
+      "description": "Uses search() instead of match(), allowing matches not at the start of the string.",
+      "fault_type": "operator_inversion",
+      "target_file": "src/click/types.py",
+      "line_modified": null,
+      "expected_killing_test": null,
+      "actual_killing_test": null,
+      "status": "KILLED",
+      "explanation": null
+    },
+    {
+      "mutant_id": "MUT-002",
+      "description": "Incorrect default error message format.",
+      "fault_type": "value_corruption",
+      "target_file": "src/click/types.py",
+      "line_modified": null,
+      "expected_killing_test": null,
+      "actual_killing_test": null,
+      "status": "KILLED",
+      "explanation": null
+    },
+    {
+      "mutant_id": "MUT-003",
+      "description": "Fails to convert non-string input to string before matching, causing TypeError for non-string types.",
+      "fault_type": "missing_check",
+      "target_file": "src/click/types.py",
+      "line_modified": null,
+      "expected_killing_test": null,
+      "actual_killing_test": null,
+      "status": "KILLED",
+      "explanation": null
+    },
+    {
+      "mutant_id": "MUT-004",
+      "description": "Ignores the custom error message provided in the constructor.",
+      "fault_type": "condition_omission",
+      "target_file": "src/click/types.py",
+      "line_modified": null,
+      "expected_killing_test": null,
+      "actual_killing_test": null,
+      "status": "KILLED",
+      "explanation": null
+    }
+  ],
+  "regression_summary": {
+    "baseline_tests_count": 43,
+    "post_patch_tests_count": 43,
+    "passed_count": 43,
+    "pre_existing_failures": 0,
+    "newly_introduced_failures": 0,
+    "status": "NO_REGRESSION"
+  },
+  "limitations": [
+    "Mutation score 100.0% over 4 LLM-authored mutants, executed in an isolated sandbox.",
+    "Regression scope: existing test files that passed at the pinned commit."
+  ]
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "REQ-001",
+    "statement": "Implement the `error_handler` decorator function in `src/click/decorators.py` to intercept targeted exception types raised by callbacks.",
+    "acceptance_criteria": [
+      "Calling `error_handler(exception_type, exit_code=1, message=None, echo_error=True)` returns a decorator function that wraps a callable or `Command` instance.",
+      "If `exception_type` is not a `BaseException` subclass or a tuple of `BaseException` subclasses, `error_handler` raises a `TypeError` with message `'exception_type must be a subclass of BaseException or a tuple of such classes'` upon decorator creation.",
+      "When a decorated function or command callback raises an exception `exc` matching `isinstance(exc, exception_type)`, the wrapper catches `exc` and prevents an unhandled traceback from bubbling up.",
+      "Uncaught exceptions (exceptions not matching `exception_type`) are not intercepted and bubble up normally."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-002",
+    "statement": "Format and output error messages to stderr when an intercepted exception is caught.",
+    "acceptance_criteria": [
+      "When `echo_error=True` (default) and an exception `exc` is caught, an error message is printed to stderr via `echo(..., err=True)`.",
+      "If `message` is `None`, the default output message printed is `f\"Error: {exc}\"` when `str(exc)` is non-empty, or `f\"Error: {exc.__class__.__name__}\"` when `str(exc)` is empty.",
+      "If `message` is a `str`, formatting placeholders `{e}`, `{err}`, and `{exception}` in `message` are evaluated against `exc` (e.g. `message.format(e=exc, err=exc, exception=exc)`).",
+      "When `echo_error=False`, no output is printed to stdout or stderr when an exception is caught."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-003",
+    "statement": "Exit execution with specified exit code upon catching an exception.",
+    "acceptance_criteria": [
+      "When an active Click context exists (`get_current_context(silent=True)` is not `None`), catching an exception calls `ctx.exit(exit_code)`.",
+      "When no active Click context exists, catching an exception raises `SystemExit(exit_code)`.",
+      "The exit code defaults to `1` when `exit_code` is not explicitly provided."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-004",
+    "statement": "Support decorating both standalone functions and existing `Command` instances while preserving function metadata and parameters.",
+    "acceptance_criteria": [
+      "When applied to a function `f`, `error_handler` returns a wrapped function created with `update_wrapper`, preserving `__name__`, `__doc__`, and `__click_params__`.",
+      "When applied to a `Command` instance `cmd`, `error_handler` wraps `cmd.callback` in-place and returns `cmd`."
+    ],
+    "priority": "must"
+  }
+]

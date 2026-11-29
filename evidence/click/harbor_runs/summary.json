@@ -1,0 +1,74 @@
+[
+  {
+    "task": "click_00",
+    "agent": "nop",
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "fail_to_pass": "0/12",
+    "pass_to_pass_broken": 0,
+    "pass_to_pass_total": 2353,
+    "exception": null,
+    "trial": "click_00/nop/2026-11-29__16-33-19/click_00__Gu5KckT"
+  },
+  {
+    "task": "click_00",
+    "agent": "oracle",
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "fail_to_pass": "12/12",
+    "pass_to_pass_broken": 0,
+    "pass_to_pass_total": 2353,
+    "exception": null,
+    "trial": "click_00/oracle/2026-11-29__16-34-29/click_00__m3vDNJC"
+  },
+  {
+    "task": "click_06",
+    "agent": "nop",
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "fail_to_pass": "0/15",
+    "pass_to_pass_broken": 0,
+    "pass_to_pass_total": 2353,
+    "exception": null,
+    "trial": "click_06/nop/2026-11-29__16-37-16/click_06__c9giNQB"
+  },
+  {
+    "task": "click_06",
+    "agent": "oracle",
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "fail_to_pass": "15/15",
+    "pass_to_pass_broken": 0,
+    "pass_to_pass_total": 2353,
+    "exception": null,
+    "trial": "click_06/oracle/2026-11-29__16-38-33/click_06__WMckyhz"
+  },
+  {
+    "task": "click_07",
+    "agent": "nop",
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "fail_to_pass": "0/30",
+    "pass_to_pass_broken": 0,
+    "pass_to_pass_total": 2353,
+    "exception": null,
+    "trial": "click_07/nop/2026-11-29__16-40-44/click_07__YTrnQRf"
+  },
+  {
+    "task": "click_07",
+    "agent": "oracle",
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "fail_to_pass": "30/30",
+    "pass_to_pass_broken": 0,
+    "pass_to_pass_total": 2353,
+    "exception": null,
+    "trial": "click_07/oracle/2026-11-29__16-41-45/click_07__TxUzAh3"
+  }
+]

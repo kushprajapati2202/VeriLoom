@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "evidence/click/harbor_tasks/click_00"
+    },
+    "trial_name": "click_00__Gu5KckT",
+    "trials_dir": "evidence/click/harbor_runs/click_00/nop/2026-11-29__16-33-19",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4dc41bd5-6d6a-44c9-8290-9df3941107de"
+}

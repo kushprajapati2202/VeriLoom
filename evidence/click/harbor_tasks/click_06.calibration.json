@@ -1,0 +1,20 @@
+{
+  "task": "click_06",
+  "before": 2356,
+  "after": 2353,
+  "removed": [
+    {
+      "id": "tests/test_utils/test__detect_program_name.py::test_detect_program_name[\\\\foo\\\\bar\\\\example.py-None-example.py]",
+      "base_outcome_in_container": "missing"
+    },
+    {
+      "id": "tests/test_utils/test__detect_program_name.py::test_detect_program_name[example\\\\__main__.py-example-python -m example]",
+      "base_outcome_in_container": "missing"
+    },
+    {
+      "id": "tests/test_utils/test__detect_program_name.py::test_detect_program_name[example\\\\cli.py-example-python -m example.cli]",
+      "base_outcome_in_container": "missing"
+    }
+  ],
+  "reason": "not passing at the base commit inside the task's Docker environment"
+}

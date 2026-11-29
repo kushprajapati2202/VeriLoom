@@ -1,0 +1,30 @@
+{
+  "task_id": "click_07",
+  "feature_family": "error_handling",
+  "difficulty": "intermediate",
+  "behavioural_tags": [
+    "error_handling",
+    "structured_error_codes"
+  ],
+  "comparison_catalogue": [
+    {
+      "compared_task_id": "click_00",
+      "feature_family": "data_validation",
+      "text_cosine_similarity": 0.044,
+      "ast_token_overlap_jaccard": 0.0,
+      "shared_behaviour_tags": [
+        "structured_error_codes"
+      ],
+      "unique_behaviour_tags": [
+        "error_handling"
+      ],
+      "behavioural_distance_score": 0.853,
+      "is_superficial_variant": false
+    }
+  ],
+  "novelty_assessment": {
+    "overall_novelty_score": 0.853,
+    "is_meaningfully_novel": true,
+    "justification": "Task exhibits meaningful behavioural distance (0.853) from existing catalogue entries."
+  }
+}

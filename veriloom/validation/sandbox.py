@@ -140,6 +140,7 @@ class PytestRun(BaseModel):
     # full pytest node id -> outcome (only when run with outcomes=True)
     nodes: Dict[str, str] = Field(default_factory=dict)
     collection_error: bool = False
+    passed_count: int = 0  # individual test cases (parametrised variants counted separately)
 
     def tail(self, n: int = 60) -> str:
         return "\n".join(self.output.splitlines()[-n:])
@@ -278,6 +279,7 @@ class Sandbox:
                 status = "skipped"
             else:
                 status = "passed"
+                run.passed_count += 1
             if run.results.get(name) != "failed":
                 run.results[name] = status
             if file:
@@ -368,14 +370,23 @@ class SandboxValidator:
                 gates.append(GateResult(
                     name="regression",
                     passed=g3_ok,
-                    detail=(f"all {sum(1 for v in reg.results.values() if v == 'passed')} existing tests "
+                    detail=(f"all {reg.passed_count} existing tests "
                             f"in {len(passing_files)} file(s) still pass") if g3_ok else
                     f"Existing tests broken by the change: {', '.join(broken) or '(see log)'}",
                     log_tail=reg.tail(),
                 ))
+            elif discover_test_targets(sandbox.app):
+                # The repository has tests but none passed at baseline: the environment is broken
+                # (missing interpreter, failed install). Never let the regression gate pass vacuously.
+                gates.append(GateResult(
+                    name="regression", passed=False,
+                    detail="Baseline run of the existing tests produced no passing tests; "
+                           "the test environment is broken (see log)",
+                    log_tail=baseline.tail(),
+                ))
             else:
                 gates.append(GateResult(name="regression", passed=True,
-                                        detail="No passing baseline tests to protect"))
+                                        detail="Repository has no existing tests to protect"))
 
             # G4: mutation analysis (only meaningful if the reference passes).
             outcomes: List[MutantOutcome] = []

@@ -1,0 +1,49 @@
+[
+  {
+    "requirement_id": "REQ-001",
+    "criteria_total": 4,
+    "criteria_covered": 4,
+    "test_names": [
+      "test_error_handler_type_error_on_invalid_type",
+      "test_error_handler_intercepts_matching_exception",
+      "test_error_handler_uncaught_exception_bubbles",
+      "test_error_handler_empty_tuple",
+      "test_error_handler_tuple_of_exceptions"
+    ],
+    "status": "fully_covered"
+  },
+  {
+    "requirement_id": "REQ-002",
+    "criteria_total": 4,
+    "criteria_covered": 4,
+    "test_names": [
+      "test_error_handler_default_message_nonempty_str",
+      "test_error_handler_default_message_empty_str",
+      "test_error_handler_custom_message_placeholders",
+      "test_error_handler_echo_error_false"
+    ],
+    "status": "fully_covered"
+  },
+  {
+    "requirement_id": "REQ-003",
+    "criteria_total": 3,
+    "criteria_covered": 3,
+    "test_names": [
+      "test_error_handler_exit_code_default_and_custom",
+      "test_error_handler_exit_code_zero",
+      "test_error_handler_system_exit_without_context"
+    ],
+    "status": "fully_covered"
+  },
+  {
+    "requirement_id": "REQ-004",
+    "criteria_total": 2,
+    "criteria_covered": 2,
+    "test_names": [
+      "test_error_handler_decorates_function_preserves_metadata",
+      "test_error_handler_decorates_command_instance",
+      "test_error_handler_stacked_decorators"
+    ],
+    "status": "fully_covered"
+  }
+]

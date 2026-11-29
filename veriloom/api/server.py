@@ -116,7 +116,8 @@ def list_packages(export_dir: str = "exports"):
     import tempfile
     candidate_dirs = [
         Path(export_dir).resolve(),
-        Path("examples/sample_packages").resolve(),
+        Path("evidence").resolve(),
+        Path("tests/fixtures").resolve(),
         (Path(tempfile.gettempdir()) / "veriloom_exports").resolve(),
     ]
     packages = []
@@ -124,7 +125,7 @@ def list_packages(export_dir: str = "exports"):
 
     for p in candidate_dirs:
         if p.exists() and p.is_dir():
-            # Packages may be grouped by target repo (e.g. sample_packages/shopcart/pkg_*).
+            # Packages may be grouped by target repo (e.g. evidence/click/pkg_*).
             for manifest in sorted(p.glob("**/manifest.json")):
                 d = manifest.parent
                 if "harbor_tasks" in d.parts:

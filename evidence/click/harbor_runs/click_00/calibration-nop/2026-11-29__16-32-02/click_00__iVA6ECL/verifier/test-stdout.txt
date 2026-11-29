@@ -1,0 +1,24 @@
+== feature tests ==
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting test_regex_type.py ______________________
+ImportError while importing test module '/tests/feature/test_regex_type.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/feature/test_regex_type.py:4: in <module>
+    from click.types import Regex
+E   ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+=========================== short test summary info ============================
+ERROR test_regex_type.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+
+fail_to_pass: 0/12 passing
+pass_to_pass: 2353/2356 still passing
+  REGRESSION tests/test_utils/test__detect_program_name.py::test_detect_program_name[\\foo\\bar\\example.py-None-example.py] -> missing
+  REGRESSION tests/test_utils/test__detect_program_name.py::test_detect_program_name[example\\__main__.py-example-python -m example] -> missing
+  REGRESSION tests/test_utils/test__detect_program_name.py::test_detect_program_name[example\\cli.py-example-python -m example.cli] -> missing
+reward=0.0

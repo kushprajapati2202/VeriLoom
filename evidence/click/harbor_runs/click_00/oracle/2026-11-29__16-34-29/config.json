@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-29__16-34-29",
+    "jobs_dir": "evidence/click/harbor_runs/click_00/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "evidence/click/harbor_tasks/click_00"
+        }
+    ]
+}

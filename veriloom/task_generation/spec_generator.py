@@ -83,7 +83,10 @@ class TaskSpecGenerator:
                     )
                 if feedback:
                     prompt += "\n\nFEEDBACK ON YOUR PREVIOUS SPECIFICATION:\n" + feedback
-                data = provider.generate_json(prompt)
+                from veriloom.authoring.llm_author import generate_with_outage_retry
+
+                raw = generate_with_outage_retry(provider, prompt)
+                data = _parse_json(raw)
 
                 reqs = [
                     Requirement(
@@ -124,6 +127,12 @@ class TaskSpecGenerator:
                         known_limitations=["Specification drafted by an LLM; validated by sandbox gates G1-G5."],
                     )
             except Exception as e:
+                from veriloom.authoring.llm_author import ProviderUnavailable
+
+                # An ideation candidate is a specific feature for a real library: a generic
+                # template spec would be a different (and meaningless) task, so never substitute one.
+                if isinstance(e, ProviderUnavailable) or opportunity.candidate_id.startswith("idea_"):
+                    raise
                 # Fall back to the deterministic template spec, but say so.
                 logger.warning("LLM specification failed (%s: %s); using template spec", type(e).__name__, e)
 
@@ -336,3 +345,28 @@ def focused_excerpt(src: str, symbols: List[str], limit: int = MAX_EXCERPT_CHARS
         if used >= limit:
             break
     return "\n\n".join(out)
+
+
+def _parse_json(raw: str) -> dict:
+    import re
+
+    cleaned = re.sub(r"^```(?:json)?\s*", "", raw.strip(), flags=re.MULTILINE)
+    cleaned = re.sub(r"\s*```$", "", cleaned.strip(), flags=re.MULTILINE)
+    m = re.search(r"\{.*\}", cleaned, re.DOTALL)
+    candidates = [cleaned] + ([m.group(0)] if m else [])
+    for text in candidates:
+        for fix in (lambda t: t, _escape_stray_backslashes):
+            try:
+                return json.loads(fix(text))
+            except json.JSONDecodeError:
+                continue
+    raise ValueError(f"model output is not JSON: {raw[:200]}")
+
+
+def _escape_stray_backslashes(text: str) -> str:
+    r"""Models write regexes and Windows paths into JSON strings without escaping the backslash
+    (a regex such as \d+ written unescaped). Double every backslash that does not start a valid
+    JSON escape."""
+    import re
+
+    return re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", text)

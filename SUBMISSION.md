@@ -1,106 +1,122 @@
 # VeriLoom: a coding task factory that proves its tasks
 
-**Innodata Frontier AI Hackathon 2026, Track 1: Coding Task Factory**
-Repository: https://github.com/kushprajapati2202/VeriLoom (branch `main`)
+**Innodata AI Hackathon 2026, Track 1: Coding Task Factory**
+Repository: https://github.com/kushprajapati2202/VeriLoom
+
+| | |
+|---|---|
+| Target repository | [pallets/click](https://github.com/pallets/click) (Python, pytest) |
+| Base commit | release **8.5.1**, `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (all 2356 click tests pass) |
+| Task format | Harbor 0.25 (`instruction.md`, `task.toml`, `environment/`, `solution/`, `tests/` with `fail_to_pass.json` / `pass_to_pass.json`) |
+| Pipeline model | Google Gemini (free tier); see [TECHNICAL.md](TECHNICAL.md) for every model and tool used |
 
 ## The problem we solve
 
-Asking an LLM for "a feature task with tests" is easy. Knowing that the task is solvable, that the tests
-actually detect a missing or wrong implementation, and that the change leaves existing behaviour intact is the
-hard part. VeriLoom does not trust the model's claim: every task is executed against the real repository at a
-pinned commit, and it is only shipped if it passes five independent checks.
+Asking a model for "a feature task with tests" is easy. Knowing that the task is solvable, that its
+tests detect a missing or wrong implementation, and that the change leaves the existing code base
+intact is the hard part. VeriLoom does not trust the model: every task is executed against click at
+the base commit and is shipped only if it passes five gates and the official Harbor matrix.
 
 ## How it works
 
-1. **Inspect the repository** at a pinned commit: stack, public symbols, existing tests.
-2. **Pick a candidate**: one of 7 behaviour families (business rules, state transitions, validation, error
-   handling, data lifecycle, API behaviour, permissions), rotated across files.
-3. **Specify**: the LLM writes requirements for that file's real domain, with exact rules and worked examples,
-   and is told which tasks already exist so it produces something different.
-4. **Author**: the LLM sees the real file and every existing test that uses it, and returns the reference
-   implementation, hidden feature tests, and deliberately faulty variants (mutants) of its own code.
-5. **Validate in a throwaway copy of the repo** (`git archive` of the pinned commit):
+1. **Ideate** from click's real public API and changelog: a portfolio of features across different
+   modules and behaviour families. Every identifier an idea introduces is `git grep`-ed at the base
+   commit and on click's upstream `main`; ideas that already exist are dropped.
+2. **Specify** requirements, acceptance criteria and worked examples.
+3. **Author** the reference change (search/replace edits for large files such as the 153 KB
+   `core.py`), hidden pytest tests, and faulty variants (mutants) of the model's own code.
+4. **Validate** in a throwaway copy of the base commit, click installed editable in an isolated venv:
 
    | Gate | Passes only if |
    |---|---|
    | fail_before | every requirement has a test that fails on the original code |
-   | pass_after | every feature test passes with the reference implementation |
-   | regression | every existing test that passed before still passes |
-   | mutation | at least 3 valid mutants, at least 80% of them caught by the tests |
-   | clarity | every value a test asserts is stated in the task or follows directly from its inputs |
+   | pass_after | every feature test passes with the reference |
+   | regression | all click tests that passed before still pass (2356) |
+   | mutation | ≥ 3 valid mutants, ≥ 80 % caught |
+   | clarity | every value a test asserts is stated in the task |
 
-6. **Repair**: failed gates, with test output and the exact code of any surviving mutant, go back to the model
-   (up to 3 attempts). If every attempt breaks existing tests, the *specification* is at fault, so it is
-   rewritten with those failures as feedback (one extra round). A candidate that never passes is
-   **rejected and not shipped**.
-7. **Package**: specification, patch, tests, gate logs, variation report and SHA-256 checksums, plus an export
-   in the Harbor task format, replayed locally (oracle must score 1, the untouched repo must score 0).
+5. **Repair**: failed gates with test output go back to the model (3 attempts; a spec rewrite when
+   the spec itself forces regressions). Candidates that never pass are rejected.
+6. **Export** to Harbor 0.25. `fail_to_pass` and `pass_to_pass` are measured by running click's suite
+   and the feature tests before and after the reference change, then calibrated inside the task's own
+   Docker image.
+7. **Prove** with real `harbor run -a nop` (must be 0.0) and `harbor run -a oracle` (must be 1.0).
 
-## Evidence
+## Results
 
-Full table: [`examples/sample_packages/shopcart/EVIDENCE.md`](examples/sample_packages/shopcart/EVIDENCE.md).
+Shipped tasks ([evidence/click/](evidence/click/), Harbor tasks in
+[evidence/click/harbor_tasks/](evidence/click/harbor_tasks/)):
 
-Target: `shopcart`, a small e-commerce codebase (catalogue with stock, cart pricing with tax, order lifecycle,
-16 existing tests), committed under `examples/target_repos/` and materialised with a reproducible commit SHA.
+| Task | Feature | click module | Family | Feature tests | Mutants caught | Harbor nop | Harbor oracle |
+|---|---|---|---|---|---|---|---|
+| click_00 | `Regex` parameter type: pattern, flags and a custom error message | `types.py` | data validation | 12 | 4/4 | 0.0 | 1.0 |
+| click_06 | `error_handler` decorator mapping exceptions to exit codes and messages | `decorators.py` | error handling | 15 | 5/5 | 0.0 | 1.0 |
+| click_07 | `Result.assert_exit_code()` / `assert_output()` chainable test assertions with diagnostics | `testing.py` | error handling | 30 | 4/4 | 0.0 | 1.0 |
 
-| Task | Family | File | Tests | Attempts | Mutants caught | Harbor oracle / no-op |
-|---|---|---|---|---|---|---|
-| Cart-level promotional discounting | business rules | `cart.py` | 7 | 2 | 3/3 | 1 / 0 |
-| Product lifecycle status tracking | state transitions | `catalog.py` | 7 | 3 | 4/4 | 1 / 0 |
-| Currency validation and fallback | error handling | `money.py` | 6 | 2 | 4/4 | 1 / 0 |
+- Every task: `nop` 0.0 with **0 of 2353** click tests broken; `oracle` 1.0 with every feature test
+  passing and 0 click tests broken. Raw Harbor job directories and `summary.json` are in
+  [evidence/click/harbor_runs/](evidence/click/harbor_runs/).
+- `task.toml` of every task parses with Harbor's own `TaskConfig`; `harbor lint` reports only
+  `shared-verifier`, a deliberate SWE-bench style choice (the verifier grades the agent's tree in place).
+- The three tasks change three different modules and differ in behaviour (a new parameter type, a new
+  decorator, new test-runner assertions), not in wording.
 
-- **7 candidates generated, 3 shipped, 4 rejected** (data validation, data lifecycle, API behaviour,
-  permissions). The rejections are part of the evidence: they show the gates filter, rather than rubber-stamp.
-- The three shipped tasks differ in behaviour, not wording. The lifecycle task changes how the *existing*
-  `take()` and `restock()` methods behave, so the 16 original tests constrain the solution.
-- Each package's `validation/authoring-log.json` records every attempt and every gate result.
+## What the gates and real Harbor caught
 
-## What the gates caught during development
+Real failures from our runs, each blocked automatically (logs in [evidence/click/logs/](evidence/click/logs/)):
 
-These are real failures from our runs, each blocked automatically:
-- A reference that broke `tests/test_catalog.py` and `tests/test_orders.py` (regression gate).
-- Tests that did not notice `clear()` forgetting to reset a discount (mutation gate).
-- Tests that missed an off-by-one `>=` vs `>` expiry check (mutation gate).
-- Hidden tests asserting totals the task text never stated (clarity gate).
+- **Tests that could never pass**: a mutually-exclusive-options candidate wrapped `CliRunner.invoke`
+  in `pytest.raises(UsageError)`, but click's runner reports errors as exit code 2 (pass_after gate,
+  three times). Led to a general prompt rule: follow the existing tests' conventions.
+- **A change that broke click**: a shell-completion candidate broke `tests/test_shell_completion.py`
+  (regression gate).
+- **Logic errors in the reference**: the first `error_handler` attempt failed 2 of its 11 tests
+  (stderr capture, stacked handlers); repaired on attempt 2.
+- **Features that already exist**: the novelty check removed `IntRange(clamp=...)` and
+  `HelpFormatter(indent_increment=...)` proposals.
+- **Platform-specific test ids**: the first real `harbor run` scored the oracle 0.0, because 3 click
+  tests are parametrised with Windows path separators and do not exist in the Linux image. VeriLoom now
+  calibrates `pass_to_pass` in the task's container and records what it removed
+  (`harbor_tasks/<task>.calibration.json`).
+- **Broken shell scripts**: CRLF line endings made every earlier exported task fail under Harbor;
+  `.gitattributes` now forces LF.
 
-## Reproduce it
+Provider outages and the Gemini free-tier daily quota (20 requests per model per day) interrupted
+several runs; these are recorded as `infra_error`, never as rejections, and the candidates are re-run.
+
+## Reproduce
 
 ```bash
-pip install -r requirements.txt
-python scripts/setup_demo_repo.py shopcart                    # same commit SHA on every machine
+pip install -r requirements.txt && pip install -e .
+python scripts/setup_click.py                         # click 8.5.1, SHA verified, suite green
+pytest                                                # VeriLoom's tests (offline)
 
-# Verify a shipped package (no key needed)
-python scripts/replay_package.py --package examples/sample_packages/shopcart/pkg_task_eaf600
+python scripts/replay_evidence.py                     # re-validate shipped tasks from recorded model output, no key
+bash scripts/harbor_validate.sh                       # real Harbor nop/oracle (Docker + harbor 0.25)
 
-# Regenerate a task without an API key: recorded model text, every gate runs live
-python -m veriloom run-pipeline test_repos/shopcart --candidate-index 1 \
-    --replay examples/recordings/shopcart_lifecycle.jsonl --output-dir /tmp/veriloom_out
-
-# Full live run (needs GEMINI_API_KEY, ANTHROPIC_API_KEY or OPENAI_API_KEY in .env)
-python scripts/generate_evidence.py test_repos/shopcart --candidates 0-6 --out /tmp/evidence --harbor
-
-pytest                                                        # 51 tests, offline
+# live generation (GEMINI_API_KEY in .env)
+python -m veriloom ideate target_repos/click --out /tmp/c/ideas.json
+python scripts/generate_evidence.py target_repos/click --ideas /tmp/c/ideas.json --candidates 0-5 \
+    --out /tmp/c --harbor --record
 ```
+
+Docker: `docker build -t veriloom . && docker run --rm veriloom python scripts/replay_evidence.py`.
 
 ## Engineering decisions
 
-- **Execution over judgement.** No LLM grades another LLM. Everything that decides whether a task ships is
-  a test run.
-- **Mutants from the reference author.** The model knows where its own logic is fragile; the mutation gate
-  turns that knowledge into a test-strength check.
-- **Clarity as a gate.** A hidden test that asserts an unstated value makes a task unfair to the solver, so it
-  is rejected, not just logged.
-- **Replayable runs.** Model responses can be recorded and replayed, so results are reproducible without a
-  key while all validation still executes.
-- **Safe by construction.** Validation never touches the working tree; API keys travel in headers and local
-  paths are scrubbed from packaged logs.
+- **Execution over judgement.** No model grades another model; every acceptance decision is a test run.
+- **Measured test lists.** `fail_to_pass` / `pass_to_pass` come from running the suite, in the
+  environment the task will be graded in, not from the model's claims.
+- **Mutants from the reference author.** The model knows where its own logic is fragile; the mutation
+  gate turns that into a test-strength check.
+- **Clarity as a gate.** A hidden test that asserts an unstated value makes a task unfair; it is
+  rejected, and the instruction's interface section is derived from the reference code itself.
+- **Novelty against upstream**, not just against the base commit.
+- **Replayable runs.** Every model response is recorded; replays re-execute every gate.
 
 ## Limitations
 
-- Python repositories only, one target file per task.
-- The clarity gate checks numeric `==` assertions; string and structural expectations are not yet checked.
-- Mutants come from the same model as the reference, so shared blind spots are possible; the fail-before gate
-  and the 80% threshold reduce this risk but do not remove it.
-- Our evidence was produced on a free-tier key with `gemini-3.1-flash-lite`, the smallest available model.
-  A stronger model is expected to raise the pass rate; we report the numbers we measured.
-- Shown on one target repository so far.
+- One click module per task; Python only.
+- Mutants come from the same model as the reference: shared blind spots are possible.
+- The free-tier model limits throughput (20 requests per model per day); a paid key removes this.
+- See [TECHNICAL.md](TECHNICAL.md) section 6 for the full list.

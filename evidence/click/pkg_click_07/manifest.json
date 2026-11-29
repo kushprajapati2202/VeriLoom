@@ -1,0 +1,43 @@
+{
+  "manifest_version": "1.0.0",
+  "package_id": "pkg_click_07",
+  "task_id": "click_07",
+  "created_at": "2026-11-29T16:19:43.528840Z",
+  "generator_version": "veriloom-ai@1.0.0",
+  "repository": {
+    "name": "repo_click_9c486c",
+    "pinned_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "branch": "main",
+    "language": "python",
+    "framework": null
+  },
+  "entrypoints": {
+    "specification": "task/specification.json",
+    "reference_patch": "reference/implementation.patch",
+    "feature_tests": "tests/feature/",
+    "regression_tests": "tests/regression/",
+    "validation_report": "validation/validation-report.json",
+    "variation_report": "validation/variation-report.json"
+  },
+  "checksums": {
+    "reference/changed-files.txt": "sha256:0503eaaa3b24ea15224025e82532c77c8d19166198853d245dfa0b3c1d9de3a5",
+    "reference/implementation.patch": "sha256:5c39698c79b9e5c89cf0b8e9b023ce3df12759eee174a626f7d686d468e8ba9e",
+    "repository/source-commit.txt": "sha256:7f37d0128059cc8d563660b9d819b997739be599bc5b7dc61fe9aaa24bbf35da",
+    "task/acceptance-criteria.json": "sha256:01a7d69f4e2a727562ccbe0e779b9ec2e7662598170d7dd44b5eab3afaf3258a",
+    "task/specification.json": "sha256:06d124a6022bd7d4f22d148bdde9c2dd0f2f75adce95c984feb30fab221a38bc",
+    "task/test-plan.json": "sha256:107dbb5678d91593a3b6cdd4c4027dc7425dd48af4d19333403c75a318baa911",
+    "tests/test-to-requirement-map.json": "sha256:a49f00ae21614643aa3652bbf4c0cfd3d6c2216f4db659a0b6687f7cee97d13d",
+    "tests/feature/test_assert_helpers.py": "sha256:c6b0309552fcba83daac819940e8963c13fc60632e4a2014a276fd5c3f537b8e",
+    "validation/authoring-log.json": "sha256:81659a5207fea778fb50f8fa0bc3fce5deca966d04123df3613a105ffc867d14",
+    "validation/mutation-results.json": "sha256:5633b934462c701e944e138a36709f4ae9cee7ca1a03559107a079c631f5084b",
+    "validation/validation-report.json": "sha256:1ad71e215425e8dc0cec8cf64e929dff05560a80255c48d7d9f59b1b97523e59",
+    "validation/variation-report.json": "sha256:dc94a12ce229f663765c0b19539cf0b046b2128240b3079925c3a01de9a7add7"
+  },
+  "verdict": {
+    "status": "VALIDATED",
+    "reference_solution_passes": true,
+    "regression_free": true,
+    "mutation_score_pct": 100.0,
+    "meaningful_variation_confirmed": true
+  }
+}

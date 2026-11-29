@@ -1,0 +1,14 @@
+{
+"test_regex_type.py::test_regex_convert_failure": "passed",
+"test_regex_type.py::test_regex_convert_match_start": "passed",
+"test_regex_type.py::test_regex_convert_none": "passed",
+"test_regex_type.py::test_regex_convert_success": "passed",
+"test_regex_type.py::test_regex_custom_error_message": "passed",
+"test_regex_type.py::test_regex_default_error_message": "passed",
+"test_regex_type.py::test_regex_empty_string": "passed",
+"test_regex_type.py::test_regex_initialization": "passed",
+"test_regex_type.py::test_regex_name_attribute": "passed",
+"test_regex_type.py::test_regex_non_string_input": "passed",
+"test_regex_type.py::test_regex_precompiled_with_flags": "passed",
+"test_regex_type.py::test_regex_repr": "passed"
+}

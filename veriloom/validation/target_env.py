@@ -26,7 +26,7 @@ import tomllib
 from pathlib import Path
 from typing import List, Optional
 
-VENV_ROOT = Path(os.environ.get("VERILOOM_HOME", Path(__file__).resolve().parents[2] / ".veriloom")) / "venvs"
+VENV_ROOT = Path(os.environ.get("VERILOOM_HOME", Path(__file__).resolve().parents[2] / ".veriloom")).resolve() / "venvs"
 PYTEST_PIN = "pytest==8.4.2"
 
 

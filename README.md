@@ -1,211 +1,118 @@
 # VeriLoom
 
-> **Repository-Aware Coding Task Factory & Benchmark Validation Platform**
+**A coding-task factory that proves its tasks.** VeriLoom reads a real repository at a pinned
+commit and produces feature-development tasks in the **Harbor 0.25** format. Every task ships with a
+reference implementation, hidden tests and SWE-bench style `fail_to_pass` / `pass_to_pass` lists.
+A task is shipped only after its tests have been executed and shown to detect a missing or
+wrong implementation.
 
-VeriLoom is an automated, repository-grounded pipeline that converts real software codebases into reproducible, independently verified feature-development challenges for evaluating frontier AI coding models.
+Innodata AI Hackathon 2026, Track 1. Target repository: **[pallets/click](https://github.com/pallets/click)**
+at release **8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`).
 
-**Evidence at a glance** ([full table](examples/sample_packages/shopcart/EVIDENCE.md)): on the `shopcart` demo repo, 7 candidates across 7 feature families were authored by an LLM and run through five sandbox gates. **3 passed and were packaged; 4 were rejected.** All 3 shipped tasks:
-- fail on the original code, pass with the reference, and keep all 16 existing tests green;
-- kill every valid mutant of their reference implementation;
-- replay independently in Harbor format with **oracle reward 1 / no-op reward 0**;
-- target different files and behaviours: cart discount rules, product lifecycle states that change existing stock operations, currency validation with fallbacks.
+- Results and sample tasks: [`evidence/click/`](evidence/click/) ([EVIDENCE.md](evidence/click/EVIDENCE.md))
+- Design, models and tools: [TECHNICAL.md](TECHNICAL.md)
+- Submission summary: [SUBMISSION.md](SUBMISSION.md)
 
----
+## How it works
 
-## Key Capabilities
+1. **Ideate.** The model reads click's public API and changelog and proposes a portfolio of
+   features, spread over different modules and behaviour families. Each idea must name the
+   identifiers it introduces; `git grep` rejects any that already exist at the base commit or
+   upstream.
+2. **Specify.** Requirements, acceptance criteria and worked examples are written for one idea.
+3. **Author.** The model writes the change (search/replace edits for large files), hidden pytest
+   tests and deliberately faulty variants (mutants) of its own code.
+4. **Validate** in a throwaway copy of the base commit, with click installed editable into an
+   isolated venv:
 
-- **Repository Intelligence**: Automatically analyzes codebases, detects stack dependencies, parses AST symbols, and discovers candidate extension points.
-- **Specification Generation**: Synthesizes structured, testable functional requirements with observable acceptance criteria and boundary edge cases.
-- **Feasibility & Grounding Gates**: Validates that all candidate tasks are strictly grounded in existing codebase symbols before code generation.
-- **Reference Solution Workflow**: Builds and checks minimal, repository-compliant reference patches against pinned starting commits.
-- **Black-Box Feature Testing**: Creates deterministic unit/integration test suites derived directly from acceptance criteria.
-- **Regression Protection**: Enforces baseline test integrity to ensure zero newly introduced regressions.
-- **Adversarial Test Strength (Fault Injection)**: Automatically mutates reference solutions (operator inversions, boundary shifts, condition omissions) to verify that generated tests reliably kill faulty implementations.
-- **Behavioural Variation Engine**: Enforces multi-dimensional diversity (business rules, state transitions, constraints) using Jaccard tag and AST distance metrics.
-- **Self-Contained Task Packages**: Exports version-pinned packages containing specifications, patches, test suites, SHA-256 checksums, and verification logs.
+   | Gate | Passes only if |
+   |---|---|
+   | fail_before | every requirement has a test that fails on the original code |
+   | pass_after | every feature test passes with the reference |
+   | regression | every click test that passed before still passes (~2.4k tests) |
+   | mutation | ≥ 3 valid mutants, ≥ 80 % killed |
+   | clarity | every value a test asserts is stated in the task |
 
----
-
-## Architecture Overview
-
-```mermaid
-flowchart TD
-    Repo[Source Repository] --> Ingest[Repository Intelligence]
-    Ingest --> Opportunities[Feature Opportunity Discovery]
-    Opportunities --> SpecGen[Task Specification Generator]
-    SpecGen --> Gate[Feasibility & Grounding Gate]
-    Gate --> RefSol[Reference Implementation]
-    RefSol --> TestGen[Feature & Regression Tests]
-    TestGen --> ValRunner[Validation Runner]
-    ValRunner --> FaultInj[Controlled Fault Injection]
-    FaultInj --> Variation[Variation & Novelty Engine]
-    Variation --> Packager[Task Package Builder]
-```
-
----
+5. **Repair** failed gates (3 attempts, plus a specification rewrite when the spec itself forces
+   regressions). Candidates that never pass are rejected and listed in the evidence.
+6. **Export** to Harbor 0.25 and run the validation matrix: `nop` must score 0.0 and `oracle` 1.0.
 
 ## Quickstart
 
-### Prerequisites
-- Python 3.10+
-- Git 2.30+
+Requirements: Python 3.12, git. For Harbor trials: Docker and `pip install "harbor==0.25.*"`.
 
-### Installation
 ```bash
-git clone https://github.com/kushprajapati2202/VeriLoom.git
-cd VeriLoom
-pip install -r requirements.txt
+pip install -r requirements.txt && pip install -e .
+python scripts/setup_click.py            # clone click 8.5.1, verify the SHA, create its test venv, run its suite
+pytest                                   # VeriLoom's own tests (offline)
 ```
 
-### Running Tests
+### Re-validate the shipped tasks (no API key)
+
 ```bash
-pytest
+python scripts/replay_evidence.py        # recorded model output, every gate and the export re-executed
+bash scripts/harbor_validate.sh          # real `harbor run -a nop` / `-a oracle` for every task (Docker)
 ```
 
----
+### Generate new tasks (needs `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in `.env`)
 
-## CLI Usage
-
-VeriLoom provides a comprehensive CLI for running individual stages or the entire end-to-end factory:
-
-### 1. Inspect Repository & Pin Commit
 ```bash
-python -m veriloom inspect .
+python -m veriloom ideate target_repos/click --count 12 --out /tmp/click/ideas.json
+python scripts/generate_evidence.py target_repos/click --ideas /tmp/click/ideas.json \
+    --candidates 0-5 --out /tmp/click --harbor --record
 ```
 
-### 2. Discover Grounded Feature Opportunities
+One candidate at a time:
+
 ```bash
-python -m veriloom opportunities .
+python -m veriloom run-pipeline target_repos/click --ideas /tmp/click/ideas.json \
+    --candidate-index 0 --harbor --output-dir /tmp/click
 ```
 
-### 3. Run End-to-End Pipeline & Generate Validated Package
+### Docker
+
 ```bash
-python -m veriloom run-pipeline . --candidate-index 0
+docker build -t veriloom .
+docker run --rm veriloom pytest -q
+docker run --rm veriloom python scripts/replay_evidence.py
 ```
 
-### 4. Independent Package Replay & Cryptographic Verification
-```bash
-# Replay the pre-validated sample package (immediate out-of-the-box verification):
-python scripts/replay_package.py --package ./examples/sample_packages/pkg_task_48e3bf
+## CLI
 
-# Or verify any newly generated package:
-python -m veriloom verify-package --package-dir ./exports/<pkg_dir>
-```
-
-### 5. AI Coding Model Benchmarking & Evaluation Harness
-Score an agent's patch against a task package. Each submission runs in a throwaway copy of the repository at
-the package's pinned commit: the hidden feature tests must pass and every existing test that passed before must
-still pass. Your working tree is never modified.
-```bash
-python scripts/setup_demo_repo.py shopcart
-PKG=examples/sample_packages/shopcart/pkg_task_eaf600
-
-# The reference patch -> PASSED_FULL
-python -m veriloom benchmark --package $PKG --repo-path test_repos/shopcart \
-    --solution $PKG/reference/implementation.patch --model reference
-
-# An agent that doesn't implement the feature -> FEATURE_FAILED
-python -m veriloom benchmark --package $PKG --repo-path test_repos/shopcart \
-    --solution "def unrelated(): return 1" --model weak-agent
-```
-A submission can be a unified diff, a full replacement of the target file, or a code snippet (appended).
-Verdicts: `PASSED_FULL`, `FEATURE_FAILED`, `REGRESSION_INTRODUCED`, `BUILD_ERROR` (patch doesn't apply or
-code doesn't compile), `TIMEOUT`.
-
-### 6. Interactive Engineering Dashboard & REST API
-Launch the unified FastAPI control center and visual dashboard:
-```bash
-python -m veriloom serve --port 8000
-```
-Open [http://127.0.0.1:8000/dashboard](http://127.0.0.1:8000/dashboard) in your browser for the real-time pipeline visualizer and task catalog. OpenAPI specifications are available at `http://127.0.0.1:8000/docs`.
-
-### 7. LLM-Authored Tasks with Sandbox Validation
-With an LLM key configured (see `.env.example`), `run-pipeline` has the model write the reference implementation, the hidden feature tests, the exact behaviour rules and faulty variants (mutants) for the **real target file**. Each attempt runs in a throwaway copy of the repo at the pinned commit and must pass five gates, or the failures go back to the model for repair (up to 3 attempts):
-
-| Gate | Checks |
+| Command | Purpose |
 |---|---|
-| `fail_before` | every requirement has a test that fails on the original code |
-| `pass_after` | all feature tests pass with the reference implementation |
-| `regression` | existing tests that passed at baseline still pass |
-| `mutation` | ≥3 valid mutants and ≥80% of them killed by the tests |
-| `clarity` | every value a test asserts is stated in the task or follows in one arithmetic step from stated numbers and test inputs |
+| `veriloom setup-target <repo>` | create the isolated test venv for a target repository |
+| `veriloom inspect <repo>` | pin the commit, detect stack and tests |
+| `veriloom ideate <repo>` | propose novelty-checked feature ideas (`ideas.json`) |
+| `veriloom run-pipeline <repo> --ideas ... --candidate-index N --harbor` | full pipeline for one idea |
+| `veriloom export-harbor <pkg> --repo <repo>` | export a package to Harbor and replay nop/oracle locally |
+| `veriloom verify-package <pkg>` | check a package's SHA-256 checksums |
+| `veriloom benchmark --package <pkg> --solution <patch>` | score a candidate solution |
+| `veriloom serve` | dashboard and REST API |
 
-The attempt history and gate results are saved to `validation/authoring-log.json` in the package. Candidates that never pass every gate are **rejected, not shipped**.
+Model responses can be recorded (`--record`) and replayed (`--replay`): replay needs no key or
+network for the model, while every gate still executes.
 
-Without a key the pipeline uses **offline templates**: three fixed feature families appended to the target file. They exist so the pipeline, tests and dashboard work with no credentials; they are not repository-specific and are not the evidence for task quality.
+## Harbor task layout
 
-### Record and replay (reproducible without an API key)
-```bash
-# record the model's responses during a real run
-python -m veriloom run-pipeline test_repos/shopcart --candidate-index 1 --record run.jsonl
-# replay them later: no key, no network; every gate still executes live
-python -m veriloom run-pipeline test_repos/shopcart --candidate-index 1 \
-    --replay examples/recordings/shopcart_lifecycle.jsonl
 ```
-Only the model's text is cached. Specification checks, the sandbox gates and packaging all run for real, so a
-replayed task is validated exactly as a live one.
-
-### Reproducing the evidence
-```bash
-python scripts/setup_demo_repo.py shopcart        # demo target repo with a fixed, reproducible commit SHA
-python scripts/generate_evidence.py test_repos/shopcart --candidates 0-6 \
-    --out examples/sample_packages/shopcart --harbor
-```
-Results, including rejected candidates, are in [examples/sample_packages/shopcart/EVIDENCE.md](examples/sample_packages/shopcart/EVIDENCE.md).
-
-### 8. Export to the Harbor Task Format
-Convert a validated package into a [Harbor](https://www.harborframework.com/) task:
-```bash
-python -m veriloom export-harbor ./examples/sample_packages/pkg_task_48e3bf --repo .
-# or generate + export in one go:
-python -m veriloom run-pipeline <repo> --harbor
-```
-Produces `instruction.md`, `task.toml`, `environment/` (Dockerfile + repo snapshot at the pinned commit), `solution/solve.sh` (applies the reference patch) and `tests/test.sh` (hidden feature tests + tamper-proof regression suite, writing `/logs/verifier/reward.txt`). By default it replays the task locally without Docker and requires **oracle reward = 1** and **no-op reward = 0**. It also warns when hidden tests assert values that the instruction never states. With Docker installed, run the real thing:
-```bash
-harbor run -p <harbor_tasks/task_id> -a oracle
+instruction.md   task.toml (base_commit, repository, license)   environment/Dockerfile
+solution/solve.sh + reference.patch
+tests/test.sh  tests/fail_to_pass.json  tests/pass_to_pass.json  tests/feature/  tests/regression/  tests/lib/grade.py
 ```
 
----
+Reward: `0.0` if any pass_to_pass test fails, otherwise the share of fail_to_pass tests that pass.
 
-## Cloud Deployment
+## Limitations
 
-VeriLoom is pre-configured for 1-click cloud deployment:
+- Python repositories, one target file per task.
+- The pipeline's model is Gemini Flash on a free-tier key; outages are retried and reported
+  separately from gate rejections.
+- Mutants come from the same model as the reference; the fail_before gate and the 80 % threshold
+  reduce, but do not remove, shared blind spots.
 
-### 1. Deploy on Vercel
-1. Import `kushprajapati2202/VeriLoom` on [vercel.com](https://vercel.com).
-2. Vercel automatically detects `vercel.json` and `api/index.py`.
-3. Click **Deploy**. Your dashboard will be live at `https://<your-project>.vercel.app/dashboard`.
-
-### 2. Deploy via Docker (Render / Railway / Hugging Face Spaces)
-The repository includes a production-ready `Dockerfile` and `Procfile`:
-- **Render**: Create New Web Service $\to$ Select `kushprajapati2202/VeriLoom` $\to$ Deploy.
-- **Railway**: New Project $\to$ Deploy from GitHub repo $\to$ Generate Domain.
-- **Hugging Face Spaces**: Create Space $\to$ Choose Docker $\to$ Connect GitHub.
-
----
-
-## Quality Gates Enforced
-
-- **Grounding Gate**: Rejects any candidate task lacking verified AST symbol evidence.
-- **Feasibility Gate**: Enforces unambiguous acceptance criteria and maps every requirement to tests.
-- **Regression Protection**: Ensures 0 newly introduced failures on baseline test suites.
-- **Controlled Fault Injection**: Tests reference solutions against synthesized mutants (operator inversions, boundary shifts, condition omissions) to prove tests catch defects.
-- **Behavioural Variation**: Computes 4-factor distance $D(T_A, T_B)$ to reject cosmetic paraphrases.
-- **Package Integrity**: Pinned commit metadata, patches, tests, and validation logs with SHA-256 verification.
-
----
-
-## Limitations (stated honestly)
-
-- **Python targets only.** The authoring loop rewrites one `.py` file (up to 60k characters) and runs pytest; other stacks need a new sandbox runner.
-- **One target file per task.** Features that need coordinated changes across several modules are out of reach for now.
-- **Clarity is a heuristic.** It checks numeric values asserted with `==`; string or structural expectations are not yet checked.
-- **Mutants come from the same model as the reference.** They are realistic, but a model can miss its own blind spots; the ≥80% kill threshold and fail-before gate reduce, not remove, this risk.
-- **Variation metric is lexical/tag based.** It rejects paraphrases but does not prove semantic difference; feature families and per-file rotation provide the structural variety.
-- **Model availability.** Free-tier Gemini keys hit quotas and overload; the provider retries and falls back across models, and runs can still be slow.
-
----
+See [TECHNICAL.md](TECHNICAL.md) for the full list.
 
 ## License
-MIT License.
 
+VeriLoom: see repository. Generated tasks build on pallets/click (BSD-3-Clause).

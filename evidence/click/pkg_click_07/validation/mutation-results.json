@@ -1,0 +1,46 @@
+[
+  {
+    "mutant_id": "MUT-001",
+    "description": "Omit boolean check on expected_code in assert_exit_code, allowing True/False as integer exit codes",
+    "fault_type": "condition_omission",
+    "target_file": "src/click/testing.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-002",
+    "description": "Raise TypeError instead of ValueError when all check parameters of assert_output are None",
+    "fault_type": "value_corruption",
+    "target_file": "src/click/testing.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-003",
+    "description": "Omit flags != 0 check for compiled re.Pattern in assert_output",
+    "fault_type": "condition_omission",
+    "target_file": "src/click/testing.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-004",
+    "description": "Stop checking assertion conditions after the first failure in assert_output instead of aggregating failures",
+    "fault_type": "boundary_shift",
+    "target_file": "src/click/testing.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  }
+]

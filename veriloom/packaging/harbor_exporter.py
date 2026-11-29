@@ -420,7 +420,7 @@ class HarborExporter:
             'schema_version = "1.4"',
             "",
             "[task]",
-            f"name = {_toml_str('veriloom/' + short + '-' + spec['task_id'])}",
+            f"name = {_toml_str('veriloom/' + (spec['task_id'] if spec['task_id'].startswith(short) else short + '-' + spec['task_id']))}",
             'version = "1.0.0"',
             f"description = {_toml_str(spec['title'])}",
             f"keywords = {_toml_list(tags)}",

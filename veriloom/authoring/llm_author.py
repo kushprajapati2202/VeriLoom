@@ -83,6 +83,9 @@ Do not change the signature, defaults or behaviour of anything these tests call.
    (so the repository's conftest fixtures are NOT available; build what you need inside the test).
    - Import the feature from `{module}` inside each test function (so a missing name fails that test, not collection).
    - Test observable behaviour only (return values, raised exception types, output, state), never private details.
+   - Follow the conventions of the existing tests shown above for invoking the code and checking errors.
+     Test helpers often catch exceptions themselves (for example a CLI test runner returns a result with an
+     exit code and captured output instead of raising), so assert on what the helper actually reports.
    - Every requirement needs at least one test that fails on the CURRENT code and passes on yours.
    - Cover the edge cases. Deterministic, fast, no network, no files outside a tmp_path fixture.
 3. META (JSON):
@@ -149,6 +152,37 @@ EDIT_MODE_MIN_CHARS = 20_000
 
 class AuthoringError(RuntimeError):
     pass
+
+
+class ProviderUnavailable(RuntimeError):
+    """The model API could not be reached (network or provider outage), as opposed to a bad answer."""
+
+
+OUTAGE_MARKERS = ("unavailable after retries", "ConnectError", "ConnectTimeout", "ReadTimeout",
+                  "RemoteProtocolError", "Temporary failure in name resolution")
+OUTAGE_WAITS_SEC = (60, 120, 240, 300)
+
+
+def is_outage(exc: BaseException) -> bool:
+    text = f"{type(exc).__name__}: {exc}"
+    return any(m in text for m in OUTAGE_MARKERS)
+
+
+def generate_with_outage_retry(provider: LLMProvider, prompt: str, system: Optional[str] = None) -> str:
+    """Call the model; on an outage wait and retry (up to ~12 minutes) before giving up."""
+    import time
+
+    for wait in (*OUTAGE_WAITS_SEC, None):
+        try:
+            return provider.generate(prompt, system)
+        except Exception as e:
+            if not is_outage(e):
+                raise
+            if wait is None:
+                raise ProviderUnavailable(f"model API unavailable: {type(e).__name__}: {e}") from e
+            log.info("[author] model API unavailable (%s); retrying in %ds", type(e).__name__, wait)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 class Attempt(BaseModel):
@@ -340,9 +374,13 @@ class LLMTaskAuthor:
                 log.info("[author] attempt %d/%d: asking model for implementation, tests and mutants",
                          n, self.max_attempts)
                 try:
-                    raw = self.provider.generate(prompt, SYSTEM_PROMPT)
+                    raw = generate_with_outage_retry(self.provider, prompt, SYSTEM_PROMPT)
                     draft = parse_draft(raw, source)
-                except Exception as e:  # malformed output or provider error: ask again
+                except ProviderUnavailable:
+                    # An outage says nothing about the task: do not record it as a failed attempt.
+                    attempts.pop()
+                    raise
+                except Exception as e:  # malformed output: ask again
                     attempt.error = f"{type(e).__name__}: {e}"
                     log.info("[author] attempt %d unusable: %s", n, attempt.error[:200])
                     if "FORMAT REMINDER" not in prompt:

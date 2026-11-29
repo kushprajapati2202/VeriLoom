@@ -106,7 +106,7 @@ class GeminiProvider(LLMProvider):
         # exception messages or the authoring logs saved inside task packages.
         headers = {"Content-Type": "application/json", "x-goog-api-key": self.api_key}
         last_error = "no attempt made"
-        with httpx.Client(timeout=300.0) as client:
+        with httpx.Client(timeout=float(os.getenv("GEMINI_TIMEOUT_SEC", "900"))) as client:
             for attempt in range(4):
                 for model in self.models:
                     try:

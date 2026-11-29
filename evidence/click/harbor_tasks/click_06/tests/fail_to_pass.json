@@ -1,0 +1,17 @@
+[
+  "/tests/feature/test_error_handler.py::test_error_handler_custom_message_placeholders",
+  "/tests/feature/test_error_handler.py::test_error_handler_decorates_command_instance",
+  "/tests/feature/test_error_handler.py::test_error_handler_decorates_function_preserves_metadata",
+  "/tests/feature/test_error_handler.py::test_error_handler_default_message_empty_str",
+  "/tests/feature/test_error_handler.py::test_error_handler_default_message_nonempty_str",
+  "/tests/feature/test_error_handler.py::test_error_handler_echo_error_false",
+  "/tests/feature/test_error_handler.py::test_error_handler_empty_tuple",
+  "/tests/feature/test_error_handler.py::test_error_handler_exit_code_default_and_custom",
+  "/tests/feature/test_error_handler.py::test_error_handler_exit_code_zero",
+  "/tests/feature/test_error_handler.py::test_error_handler_intercepts_matching_exception",
+  "/tests/feature/test_error_handler.py::test_error_handler_stacked_decorators",
+  "/tests/feature/test_error_handler.py::test_error_handler_system_exit_without_context",
+  "/tests/feature/test_error_handler.py::test_error_handler_tuple_of_exceptions",
+  "/tests/feature/test_error_handler.py::test_error_handler_type_error_on_invalid_type",
+  "/tests/feature/test_error_handler.py::test_error_handler_uncaught_exception_bubbles"
+]

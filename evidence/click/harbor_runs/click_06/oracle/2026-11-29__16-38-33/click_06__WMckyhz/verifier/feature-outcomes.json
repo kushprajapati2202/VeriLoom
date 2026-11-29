@@ -1,0 +1,17 @@
+{
+"test_error_handler.py::test_error_handler_custom_message_placeholders": "passed",
+"test_error_handler.py::test_error_handler_decorates_command_instance": "passed",
+"test_error_handler.py::test_error_handler_decorates_function_preserves_metadata": "passed",
+"test_error_handler.py::test_error_handler_default_message_empty_str": "passed",
+"test_error_handler.py::test_error_handler_default_message_nonempty_str": "passed",
+"test_error_handler.py::test_error_handler_echo_error_false": "passed",
+"test_error_handler.py::test_error_handler_empty_tuple": "passed",
+"test_error_handler.py::test_error_handler_exit_code_default_and_custom": "passed",
+"test_error_handler.py::test_error_handler_exit_code_zero": "passed",
+"test_error_handler.py::test_error_handler_intercepts_matching_exception": "passed",
+"test_error_handler.py::test_error_handler_stacked_decorators": "passed",
+"test_error_handler.py::test_error_handler_system_exit_without_context": "passed",
+"test_error_handler.py::test_error_handler_tuple_of_exceptions": "passed",
+"test_error_handler.py::test_error_handler_type_error_on_invalid_type": "passed",
+"test_error_handler.py::test_error_handler_uncaught_exception_bubbles": "passed"
+}

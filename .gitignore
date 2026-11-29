@@ -82,3 +82,6 @@ demo_out/
 .veriloom/
 .venvs/
 target_repos/
+
+# Parallel worker scratch output (merged into evidence/click by scripts/merge_evidence.py)
+evidence/click_w*/

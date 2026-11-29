@@ -1,0 +1,148 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -5,9 +5,11 @@
+ import io
+ import os
+ import pdb
++import re
+ import shlex
+ import sys
+ import tempfile
++import traceback
+ import typing as t
+ from types import TracebackType
+ 
+@@ -206,6 +208,23 @@
+     @property
+     def mode(self) -> str:
+         return self._mode
++
++
++def _normalize_str_or_iterable(val: t.Any, name: str) -> list[str]:
++    if val is None:
++        return []
++    if isinstance(val, (bytes, bytearray)):
++        raise TypeError(f"'{name}' cannot be bytes, must be str or sequence of str.")
++    if isinstance(val, str):
++        return [val]
++    if isinstance(val, cabc.Iterable):
++        res = []
++        for item in val:
++            if not isinstance(item, str) or isinstance(item, (bytes, bytearray)):
++                raise TypeError(f"All elements in '{name}' must be str.")
++            res.append(item)
++        return res
++    raise TypeError(f"'{name}' must be str or sequence of str.")
+ 
+ 
+ def make_input_stream(
+@@ -312,6 +331,109 @@
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"
++
++    def _get_exception_diagnostic(self) -> str | None:
++        if self.exc_info is not None:
++            try:
++                return "".join(traceback.format_exception(*self.exc_info))
++            except Exception:
++                pass
++        if self.exception is not None:
++            return f"{type(self.exception).__name__}: {self.exception}"
++        return None
++
++    def assert_exit_code(
++        self, expected_code: int = 0, *, message: str | None = None
++    ) -> Result:
++        if isinstance(expected_code, bool) or not isinstance(expected_code, int):
++            raise TypeError("expected_code must be an integer.")
++
++        if self.exit_code == expected_code:
++            return self
++
++        parts = []
++        if message:
++            parts.append(message)
++        parts.append(f"Expected exit code {expected_code}, got {self.exit_code}.")
++        exc_diag = self._get_exception_diagnostic()
++        if exc_diag:
++            parts.append(f"Exception / Traceback:\n{exc_diag.strip()}")
++        stdout_str = self.stdout
++        stderr_str = self.stderr
++        parts.append(f"stdout:\n{stdout_str if stdout_str else '<empty>'}")
++        parts.append(f"stderr:\n{stderr_str if stderr_str else '<empty>'}")
++
++        raise AssertionError("\n".join(parts))
++
++    def assert_output(
++        self,
++        contains: str | cabc.Iterable[str] | None = None,
++        matches: str | re.Pattern[str] | None = None,
++        excludes: str | cabc.Iterable[str] | None = None,
++        *,
++        stream: t.Literal["output", "stdout", "stderr"] = "output",
++        flags: int = 0,
++        message: str | None = None,
++    ) -> Result:
++        if stream not in {"output", "stdout", "stderr"}:
++            raise ValueError(
++                f"Invalid stream: {stream!r}. Must be 'output', 'stdout', or 'stderr'."
++            )
++
++        if contains is None and matches is None and excludes is None:
++            raise ValueError(
++                "At least one of contains, matches, or excludes must be specified."
++            )
++
++        contains_list = _normalize_str_or_iterable(contains, "contains")
++        excludes_list = _normalize_str_or_iterable(excludes, "excludes")
++
++        if matches is None:
++            compiled_pattern = None
++        elif isinstance(matches, re.Pattern):
++            if flags != 0:
++                raise ValueError(
++                    "Cannot specify flags when matches is an already compiled re.Pattern."
++                )
++            compiled_pattern = matches
++        elif isinstance(matches, str):
++            compiled_pattern = re.compile(matches, flags)
++        else:
++            raise TypeError("matches must be a str, re.Pattern, or None.")
++
++        target_text = getattr(self, stream)
++
++        failures = []
++        for sub in contains_list:
++            if sub not in target_text:
++                failures.append(f"Expected substring {sub!r} not found in {stream}.")
++
++        if compiled_pattern is not None:
++            if compiled_pattern.search(target_text) is None:
++                failures.append(
++                    f"Pattern {compiled_pattern.pattern!r} did not match {stream}."
++                )
++
++        for sub in excludes_list:
++            if sub in target_text:
++                failures.append(f"Excluded substring {sub!r} found in {stream}.")
++
++        if not failures:
++            return self
++
++        parts = []
++        if message:
++            parts.append(message)
++        parts.append(f"Output assertion failed for stream {stream!r}:")
++        for fail in failures:
++            parts.append(f" - {fail}")
++        parts.append(f"exit_code: {self.exit_code}")
++        exc_diag = self._get_exception_diagnostic()
++        if exc_diag:
++            parts.append(f"Exception / Traceback:\n{exc_diag.strip()}")
++        parts.append(f"captured {stream}:\n{target_text if target_text else '<empty>'}")
++
++        raise AssertionError("\n".join(parts))
+ 
+ 
+ class CliRunner:

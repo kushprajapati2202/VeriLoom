@@ -123,8 +123,12 @@ def main() -> int:
             if r.harbor_task_dir:
                 row.update(harbor_check(Path(r.harbor_task_dir), Path(args.repo)))
         except Exception as e:
+            from veriloom.authoring.llm_author import ProviderUnavailable, is_outage
+
             attempts = getattr(e, "attempts", None) or getattr(getattr(e, "__cause__", None), "attempts", None)
-            row.update(status="rejected", error=f"{type(e).__name__}: {str(e)[:400]}",
+            # A network/provider outage is not a verdict on the task: keep it out of the rejection count.
+            status = "infra_error" if isinstance(e, ProviderUnavailable) or is_outage(e) else "rejected"
+            row.update(status=status, error=f"{type(e).__name__}: {str(e)[:400]}",
                        attempts=len(attempts) if attempts else None)
         row["seconds"] = round(time.time() - t0, 1)
         print(json.dumps(row, indent=2), flush=True)
@@ -167,6 +171,7 @@ def harbor_check(task_dir: Path, repo: Path) -> dict:
 
 
 def write_markdown(out: Path, results) -> None:
+    results = [r for r in results if r["status"] != "infra_error"]  # outages are re-run, not reported
     ok = [r for r in results if r["status"] == "validated"]
     lines = [
         "# Evidence: LLM-authored, sandbox-validated tasks",
@@ -195,13 +200,14 @@ def write_markdown(out: Path, results) -> None:
         "",
         "**How to read this.** *Attempts* counts validate-and-repair rounds (max 3). *Mutants killed* "
         "is the mutation gate on the model's own faulty variants. *Oracle / no-op* is an independent "
-        "Harbor-format replay: applying the reference must score 1, the untouched repo must score 0.",
+        "Docker-free replay of the Harbor task: applying the reference must score 1.0, the untouched "
+        "repository 0.0. Real `harbor run` results are in `harbor_runs/summary.json`.",
         "",
         f"Model used: {', '.join(models) or 'n/a'}. Each package's `validation/authoring-log.json` "
         "holds every attempt and gate result.",
         "",
-        "Reproduce: `python scripts/setup_demo_repo.py shopcart` then "
-        "`python scripts/generate_evidence.py test_repos/shopcart --candidates 0-6 --out <dir> --harbor`.",
+        "Reproduce without an API key (recorded model output, every gate re-executed): "
+        "`python scripts/setup_click.py` then `python scripts/replay_evidence.py`.",
     ]
     (out / "EVIDENCE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

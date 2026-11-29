@@ -1,0 +1,47 @@
+[
+  {
+    "id": "REQ-001",
+    "statement": "Add Result.assert_exit_code(self, expected_code: int = 0, *, message: str | None = None) -> Result to validate the captured exit code and return self for chaining on success.",
+    "acceptance_criteria": [
+      "Calling result.assert_exit_code() defaults expected_code to 0 and returns the Result instance when result.exit_code == 0.",
+      "Calling result.assert_exit_code(2) returns the Result instance when result.exit_code == 2.",
+      "Passing a non-integer or boolean value for expected_code (such as True, False, '0', or None) raises TypeError.",
+      "When result.exit_code != expected_code, assert_exit_code raises AssertionError whose message includes the expected exit code, the actual exit code, any optional custom message prefix, any captured stdout/stderr content, and formatted exception details when result.exception is not None."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-002",
+    "statement": "Add Result.assert_output(self, contains: str | Sequence[str] | None = None, matches: str | re.Pattern[str] | None = None, excludes: str | Sequence[str] | None = None, *, stream: Literal['output', 'stdout', 'stderr'] = 'output', flags: int = 0, message: str | None = None) -> Result to assert substrings and regular expression patterns against a selected captured stream.",
+    "acceptance_criteria": [
+      "When stream='output' (the default), checks run against result.output; when stream='stdout', checks run against result.stdout; when stream='stderr', checks run against result.stderr.",
+      "contains accepts either a single str or a sequence/iterable of str values and passes only if every specified substring is present in the selected stream.",
+      "matches accepts either a regex str (compiled with flags via re.compile) or a precompiled re.Pattern[str] and passes only if pattern.search(target_text) returns a match.",
+      "excludes accepts either a single str or a sequence/iterable of str values and passes only if none of the specified substrings appear in the selected stream.",
+      "When all provided checks pass, assert_output returns the Result instance (self), enabling chaining such as result.assert_exit_code(0).assert_output(contains='ok')."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-003",
+    "statement": "Validate assert_output arguments eagerly and aggregate all assertion failures into a single rich AssertionError diagnostic message.",
+    "acceptance_criteria": [
+      "If all three of contains, matches, and excludes are None, assert_output raises ValueError.",
+      "If stream is not one of 'output', 'stdout', or 'stderr', assert_output raises ValueError.",
+      "If matches is an already compiled re.Pattern and flags != 0, assert_output raises ValueError.",
+      "If contains or excludes is passed a bytes object or a sequence containing a non-str element, or if matches is neither None, str, nor re.Pattern, assert_output raises TypeError.",
+      "All configured checks (contains, matches, excludes) are evaluated even if an earlier check fails, and the resulting AssertionError lists every failed condition along with the inspected stream name, actual exit_code, captured stream contents, and formatted exception/traceback when present."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-004",
+    "statement": "Format exception and traceback diagnostics consistently across both assertion helpers using Result.exception and Result.exc_info.",
+    "acceptance_criteria": [
+      "When result.exc_info is a 3-tuple, the AssertionError diagnostic block includes the formatted traceback lines produced by traceback.format_exception(*result.exc_info).",
+      "When result.exception is not None and result.exc_info is None (for example, a manually constructed Result), the AssertionError diagnostic block includes the exception type name and message without raising an error.",
+      "When result.exception is None, no spurious traceback section is included in the AssertionError message."
+    ],
+    "priority": "must"
+  }
+]
