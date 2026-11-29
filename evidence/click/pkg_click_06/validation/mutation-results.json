@@ -1,0 +1,57 @@
+[
+  {
+    "mutant_id": "MUT-001",
+    "description": "Skip tuple element validation when exception_type is a tuple",
+    "fault_type": "missing_check",
+    "target_file": "src/click/decorators.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-002",
+    "description": "Always use str(exc) for default error message without falling back to class name on empty str(exc)",
+    "fault_type": "value_corruption",
+    "target_file": "src/click/decorators.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-003",
+    "description": "Hardcode exit code to 1 when calling ctx.exit",
+    "fault_type": "value_corruption",
+    "target_file": "src/click/decorators.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-004",
+    "description": "Ignore echo_error flag and always echo error messages to stderr",
+    "fault_type": "condition_omission",
+    "target_file": "src/click/decorators.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  },
+  {
+    "mutant_id": "MUT-005",
+    "description": "Do not wrap callback when target is a Command instance",
+    "fault_type": "value_corruption",
+    "target_file": "src/click/decorators.py",
+    "line_modified": null,
+    "expected_killing_test": null,
+    "actual_killing_test": null,
+    "status": "KILLED",
+    "explanation": null
+  }
+]

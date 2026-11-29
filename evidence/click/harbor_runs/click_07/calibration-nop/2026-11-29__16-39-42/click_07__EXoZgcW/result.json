@@ -1,0 +1,120 @@
+{
+    "id": "455249bb-0f50-4c8d-9f99-fb2b6c1d6fd1",
+    "task_name": "veriloom/click_07",
+    "trial_name": "click_07__EXoZgcW",
+    "trial_uri": "file:///mnt/d/innodata/evidence/click/harbor_runs/click_07/calibration-nop/2026-11-29__16-39-42/click_07__EXoZgcW",
+    "task_id": {
+        "path": "evidence/click/harbor_tasks/click_07"
+    },
+    "source": null,
+    "task_checksum": "99d0823e60e435740d264004ba7b0777d88c6a63065830e0a1ffbb3babbe3f5c",
+    "config": {
+        "task": {
+            "path": "evidence/click/harbor_tasks/click_07",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "click_07__EXoZgcW",
+        "trials_dir": "evidence/click/harbor_runs/click_07/calibration-nop/2026-11-29__16-39-42",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "edeae133-3ab6-4608-ab2f-a907684d83d8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-29T16:39:58.877547Z",
+    "finished_at": "2026-11-29T16:40:34.564509Z",
+    "environment_setup": {
+        "started_at": "2026-11-29T16:40:00.174205Z",
+        "finished_at": "2026-11-29T16:40:05.491580Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-29T16:40:05.491679Z",
+        "finished_at": "2026-11-29T16:40:05.491798Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-29T16:40:05.491929Z",
+        "finished_at": "2026-11-29T16:40:05.496912Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-29T16:40:06.063376Z",
+        "finished_at": "2026-11-29T16:40:23.830258Z"
+    },
+    "step_results": null
+}

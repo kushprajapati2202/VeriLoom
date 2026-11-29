@@ -1,0 +1,7 @@
+== feature tests ==
+..............................                                           [100%]
+30 passed in 0.08s
+
+fail_to_pass: 30/30 passing
+pass_to_pass: 2353/2353 still passing
+reward=1.0

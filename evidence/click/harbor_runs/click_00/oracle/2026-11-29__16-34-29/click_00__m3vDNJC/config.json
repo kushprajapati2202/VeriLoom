@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "evidence/click/harbor_tasks/click_00"
+    },
+    "trial_name": "click_00__m3vDNJC",
+    "trials_dir": "evidence/click/harbor_runs/click_00/oracle/2026-11-29__16-34-29",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "41ee9979-1544-4b43-9063-56ade89d542b"
+}

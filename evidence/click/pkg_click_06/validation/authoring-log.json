@@ -1,0 +1,199 @@
+{
+  "mode": "llm",
+  "provider": "RecordingProvider",
+  "model": "gemini-4-hydrogen",
+  "attempts": [
+    {
+      "number": 1,
+      "gates": [
+        {
+          "name": "fail_before",
+          "passed": true,
+          "detail": "Feature tests fail on the original code",
+          "log_tail": "    def test_error_handler_exit_code_default_and_custom():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:159: ImportError\n______________________ test_error_handler_exit_code_zero ______________________\n\n    def test_error_handler_exit_code_zero():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:180: ImportError\n_______________ test_error_handler_system_exit_without_context ________________\n\ncapsys = <_pytest.capture.CaptureFixture object at 0x0000016EDD997EC0>\n\n    def test_error_handler_system_exit_without_context(capsys):\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:194: ImportError\n__________ test_error_handler_decorates_function_preserves_metadata ___________\n\n    def test_error_handler_decorates_function_preserves_metadata():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:209: ImportError\n________________ test_error_handler_decorates_command_instance ________________\n\n    def test_error_handler_decorates_command_instance():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:230: ImportError\n____________________ test_error_handler_stacked_decorators ____________________\n\n    def test_error_handler_stacked_decorators():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:244: ImportError\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n=========================== short test summary info ===========================\nFAILED ::test_error_handler_type_error_on_invalid_type - ImportError: cannot ...\nFAILED ::test_error_handler_intercepts_matching_exception - ImportError: cann...\nFAILED ::test_error_handler_uncaught_exception_bubbles - ImportError: cannot ...\nFAILED ::test_error_handler_empty_tuple - ImportError: cannot import name 'er...\nFAILED ::test_error_handler_tuple_of_exceptions - ImportError: cannot import ...\nFAILED ::test_error_handler_default_message_nonempty_str - ImportError: canno...\nFAILED ::test_error_handler_default_message_empty_str - ImportError: cannot i...\nFAILED ::test_error_handler_custom_message_placeholders - ImportError: cannot...\nFAILED ::test_error_handler_echo_error_false - ImportError: cannot import nam...\nFAILED ::test_error_handler_exit_code_default_and_custom - ImportError: canno...\nFAILED ::test_error_handler_exit_code_zero - ImportError: cannot import name ...\nFAILED ::test_error_handler_system_exit_without_context - ImportError: cannot...\nFAILED ::test_error_handler_decorates_function_preserves_metadata - ImportErr...\nFAILED ::test_error_handler_decorates_command_instance - ImportError: cannot ...\nFAILED ::test_error_handler_stacked_decorators - ImportError: cannot import n...\n15 failed in 0.50s"
+        },
+        {
+          "name": "pass_after",
+          "passed": false,
+          "detail": "Feature tests fail with the reference implementation (exit 1)",
+          "log_tail": "        result = runner.invoke(cli, mix_stderr=False)\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'mix_stderr'\")>.exit_code\n\n..\\hidden_tests\\test_error_handler.py:189: AssertionError\n________________ test_error_handler_decorates_command_instance ________________\n\n    def test_error_handler_decorates_command_instance():\n        from click.decorators import error_handler\n    \n        cmd = click.Command(\"test_cmd\", callback=lambda: (_ for _ in ()).throw(ValueError(\"cmd err\")))\n        decorated_cmd = error_handler(ValueError, exit_code=3)(cmd)\n    \n        assert decorated_cmd is cmd\n    \n        runner = CliRunner()\n        result = runner.invoke(decorated_cmd, mix_stderr=False)\n>       assert result.exit_code == 3\nE       assert 1 == 3\nE        +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'mix_stderr'\")>.exit_code\n\n..\\hidden_tests\\test_error_handler.py:239: AssertionError\n____________________ test_error_handler_stacked_decorators ____________________\n\n    def test_error_handler_stacked_decorators():\n        from click.decorators import error_handler\n    \n        @error_handler(ValueError, exit_code=2, message=\"Outer: {e}\")\n        @error_handler(KeyError, exit_code=3, message=\"Inner: {e}\")\n        def my_func(exc_type):\n            if exc_type == \"val\":\n                raise ValueError(\"bad val\")\n            elif exc_type == \"key\":\n                raise KeyError(\"bad key\")\n    \n        @click.command()\n        @click.argument(\"exc_type\")\n        def cli(exc_type):\n            my_func(exc_type)\n    \n        runner = CliRunner()\n    \n        res_key = runner.invoke(cli, [\"key\"], mix_stderr=False)\n>       assert res_key.exit_code == 3\nE       assert 1 == 3\nE        +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'mix_stderr'\")>.exit_code\n\n..\\hidden_tests\\test_error_handler.py:262: AssertionError\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n=========================== short test summary info ===========================\nFAILED ::test_error_handler_intercepts_matching_exception - assert 'Error: so...\nFAILED ::test_error_handler_tuple_of_exceptions - assert 1 == 2\nFAILED ::test_error_handler_default_message_nonempty_str - AssertionError: as...\nFAILED ::test_error_handler_default_message_empty_str - AssertionError: asser...\nFAILED ::test_error_handler_custom_message_placeholders - AssertionError: ass...\nFAILED ::test_error_handler_exit_code_zero - assert 1 == 0\nFAILED ::test_error_handler_decorates_command_instance - assert 1 == 3\nFAILED ::test_error_handler_stacked_decorators - assert 1 == 3\n8 failed, 7 passed in 0.40s"
+        },
+        {
+          "name": "regression",
+          "passed": true,
+          "detail": "all 2356 existing tests in 43 file(s) still pass",
+          "log_tail": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss....................................... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n2356 passed, 102 skipped, 31000 deselected, 1 xfailed in 6.61s"
+        },
+        {
+          "name": "mutation",
+          "passed": false,
+          "detail": "Skipped: reference does not pass its own tests",
+          "log_tail": ""
+        },
+        {
+          "name": "clarity",
+          "passed": true,
+          "detail": "Every asserted literal is stated in the task",
+          "log_tail": ""
+        }
+      ],
+      "passed": false,
+      "error": null
+    },
+    {
+      "number": 2,
+      "gates": [
+        {
+          "name": "fail_before",
+          "passed": true,
+          "detail": "Feature tests fail on the original code",
+          "log_tail": "    def test_error_handler_exit_code_default_and_custom():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:161: ImportError\n______________________ test_error_handler_exit_code_zero ______________________\n\n    def test_error_handler_exit_code_zero():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:182: ImportError\n_______________ test_error_handler_system_exit_without_context ________________\n\ncapsys = <_pytest.capture.CaptureFixture object at 0x000001B5164E7A10>\n\n    def test_error_handler_system_exit_without_context(capsys):\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:196: ImportError\n__________ test_error_handler_decorates_function_preserves_metadata ___________\n\n    def test_error_handler_decorates_function_preserves_metadata():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:211: ImportError\n________________ test_error_handler_decorates_command_instance ________________\n\n    def test_error_handler_decorates_command_instance():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:232: ImportError\n____________________ test_error_handler_stacked_decorators ____________________\n\n    def test_error_handler_stacked_decorators():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:248: ImportError\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n=========================== short test summary info ===========================\nFAILED ::test_error_handler_type_error_on_invalid_type - ImportError: cannot ...\nFAILED ::test_error_handler_intercepts_matching_exception - ImportError: cann...\nFAILED ::test_error_handler_uncaught_exception_bubbles - ImportError: cannot ...\nFAILED ::test_error_handler_empty_tuple - ImportError: cannot import name 'er...\nFAILED ::test_error_handler_tuple_of_exceptions - ImportError: cannot import ...\nFAILED ::test_error_handler_default_message_nonempty_str - ImportError: canno...\nFAILED ::test_error_handler_default_message_empty_str - ImportError: cannot i...\nFAILED ::test_error_handler_custom_message_placeholders - ImportError: cannot...\nFAILED ::test_error_handler_echo_error_false - ImportError: cannot import nam...\nFAILED ::test_error_handler_exit_code_default_and_custom - ImportError: canno...\nFAILED ::test_error_handler_exit_code_zero - ImportError: cannot import name ...\nFAILED ::test_error_handler_system_exit_without_context - ImportError: cannot...\nFAILED ::test_error_handler_decorates_function_preserves_metadata - ImportErr...\nFAILED ::test_error_handler_decorates_command_instance - ImportError: cannot ...\nFAILED ::test_error_handler_stacked_decorators - ImportError: cannot import n...\n15 failed in 0.47s"
+        },
+        {
+          "name": "pass_after",
+          "passed": true,
+          "detail": "All feature tests pass with the reference implementation",
+          "log_tail": "...............                                                          [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n15 passed in 0.29s"
+        },
+        {
+          "name": "regression",
+          "passed": true,
+          "detail": "all 2356 existing tests in 43 file(s) still pass",
+          "log_tail": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss....................................... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n2356 passed, 102 skipped, 31000 deselected, 1 xfailed in 7.80s"
+        },
+        {
+          "name": "mutation",
+          "passed": true,
+          "detail": "5/5 valid mutants killed",
+          "log_tail": ""
+        },
+        {
+          "name": "clarity",
+          "passed": true,
+          "detail": "Every asserted literal is stated in the task",
+          "log_tail": ""
+        }
+      ],
+      "passed": true,
+      "error": null
+    }
+  ],
+  "rejected_specifications": [],
+  "final_gates": {
+    "gates": [
+      {
+        "name": "fail_before",
+        "passed": true,
+        "detail": "Feature tests fail on the original code",
+        "log_tail": "    def test_error_handler_exit_code_default_and_custom():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:161: ImportError\n______________________ test_error_handler_exit_code_zero ______________________\n\n    def test_error_handler_exit_code_zero():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:182: ImportError\n_______________ test_error_handler_system_exit_without_context ________________\n\ncapsys = <_pytest.capture.CaptureFixture object at 0x000001B5164E7A10>\n\n    def test_error_handler_system_exit_without_context(capsys):\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:196: ImportError\n__________ test_error_handler_decorates_function_preserves_metadata ___________\n\n    def test_error_handler_decorates_function_preserves_metadata():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:211: ImportError\n________________ test_error_handler_decorates_command_instance ________________\n\n    def test_error_handler_decorates_command_instance():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:232: ImportError\n____________________ test_error_handler_stacked_decorators ____________________\n\n    def test_error_handler_stacked_decorators():\n>       from click.decorators import error_handler\nE       ImportError: cannot import name 'error_handler' from 'click.decorators' (<tmp>\\veriloom_sandbox_qczlx524\\app\\src\\click\\decorators.py)\n\n..\\hidden_tests\\test_error_handler.py:248: ImportError\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n=========================== short test summary info ===========================\nFAILED ::test_error_handler_type_error_on_invalid_type - ImportError: cannot ...\nFAILED ::test_error_handler_intercepts_matching_exception - ImportError: cann...\nFAILED ::test_error_handler_uncaught_exception_bubbles - ImportError: cannot ...\nFAILED ::test_error_handler_empty_tuple - ImportError: cannot import name 'er...\nFAILED ::test_error_handler_tuple_of_exceptions - ImportError: cannot import ...\nFAILED ::test_error_handler_default_message_nonempty_str - ImportError: canno...\nFAILED ::test_error_handler_default_message_empty_str - ImportError: cannot i...\nFAILED ::test_error_handler_custom_message_placeholders - ImportError: cannot...\nFAILED ::test_error_handler_echo_error_false - ImportError: cannot import nam...\nFAILED ::test_error_handler_exit_code_default_and_custom - ImportError: canno...\nFAILED ::test_error_handler_exit_code_zero - ImportError: cannot import name ...\nFAILED ::test_error_handler_system_exit_without_context - ImportError: cannot...\nFAILED ::test_error_handler_decorates_function_preserves_metadata - ImportErr...\nFAILED ::test_error_handler_decorates_command_instance - ImportError: cannot ...\nFAILED ::test_error_handler_stacked_decorators - ImportError: cannot import n...\n15 failed in 0.47s"
+      },
+      {
+        "name": "pass_after",
+        "passed": true,
+        "detail": "All feature tests pass with the reference implementation",
+        "log_tail": "...............                                                          [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n15 passed in 0.29s"
+      },
+      {
+        "name": "regression",
+        "passed": true,
+        "detail": "all 2356 existing tests in 43 file(s) still pass",
+        "log_tail": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss....................................... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_qczlx524\\junit.xml -\n2356 passed, 102 skipped, 31000 deselected, 1 xfailed in 7.80s"
+      },
+      {
+        "name": "mutation",
+        "passed": true,
+        "detail": "5/5 valid mutants killed",
+        "log_tail": ""
+      },
+      {
+        "name": "clarity",
+        "passed": true,
+        "detail": "Every asserted literal is stated in the task",
+        "log_tail": ""
+      }
+    ],
+    "mutants": [
+      {
+        "id": "MUT-001",
+        "description": "Skip tuple element validation when exception_type is a tuple",
+        "fault_type": "missing_check",
+        "status": "KILLED",
+        "detail": ""
+      },
+      {
+        "id": "MUT-002",
+        "description": "Always use str(exc) for default error message without falling back to class name on empty str(exc)",
+        "fault_type": "value_corruption",
+        "status": "KILLED",
+        "detail": ""
+      },
+      {
+        "id": "MUT-003",
+        "description": "Hardcode exit code to 1 when calling ctx.exit",
+        "fault_type": "value_corruption",
+        "status": "KILLED",
+        "detail": ""
+      },
+      {
+        "id": "MUT-004",
+        "description": "Ignore echo_error flag and always echo error messages to stderr",
+        "fault_type": "condition_omission",
+        "status": "KILLED",
+        "detail": ""
+      },
+      {
+        "id": "MUT-005",
+        "description": "Do not wrap callback when target is a Command instance",
+        "fault_type": "value_corruption",
+        "status": "KILLED",
+        "detail": ""
+      }
+    ],
+    "regression_targets": [
+      "tests/test_abort_interrupt.py",
+      "tests/test_arguments.py",
+      "tests/test_basic.py",
+      "tests/test_chain.py",
+      "tests/test_command_decorators.py",
+      "tests/test_commands.py",
+      "tests/test_compat.py",
+      "tests/test_context.py",
+      "tests/test_custom_classes.py",
+      "tests/test_defaults.py",
+      "tests/test_deprecations.py",
+      "tests/test_exceptions/test_FileError.py",
+      "tests/test_formatting.py",
+      "tests/test_imports.py",
+      "tests/test_info_dict.py",
+      "tests/test_normalization.py",
+      "tests/test_options.py",
+      "tests/test_parser.py",
+      "tests/test_shell_completion.py",
+      "tests/test_stream_lifecycle.py",
+      "tests/test_termui.py",
+      "tests/test_testing.py",
+      "tests/test_types/test_Choice.py",
+      "tests/test_types/test_File.py",
+      "tests/test_types/test_FloatRange.py",
+      "tests/test_types/test_FuncParamType.py",
+      "tests/test_types/test_IntRange.py",
+      "tests/test_types/test_ParamType.py",
+      "tests/test_types/test_Path.py",
+      "tests/test_types/test_convert_type.py",
+      "tests/test_utils/test_KeepOpenFile.py",
+      "tests/test_utils/test_LazyFile.py",
+      "tests/test_utils/test__detect_program_name.py",
+      "tests/test_utils/test__expand_args.py",
+      "tests/test_utils/test_confirm.py",
+      "tests/test_utils/test_echo.py",
+      "tests/test_utils/test_echo_via_pager.py",
+      "tests/test_utils/test_format_filename.py",
+      "tests/test_utils/test_make_default_short_help.py",
+      "tests/test_utils/test_open_file.py",
+      "tests/test_utils/test_prompt.py",
+      "tests/test_utils/test_sentinel.py",
+      "tests/test_utils/test_style.py"
+    ],
+    "baseline_failing_files": []
+  }
+}

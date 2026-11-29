@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/click/harbor_runs/click_06/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "evidence/click/harbor_tasks/click_06"
+        }
+    ]
+}

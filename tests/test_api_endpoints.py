@@ -72,7 +72,7 @@ def test_benchmark_evaluate_invalid_package():
 
 
 def test_benchmark_evaluate_valid_package():
-    sample_pkg = Path("examples/sample_packages/pkg_task_48e3bf")
+    sample_pkg = Path("tests/fixtures/pkg_task_48e3bf")
     if sample_pkg.exists():
         patch_file = sample_pkg / "reference" / "implementation.patch"
         if patch_file.exists():

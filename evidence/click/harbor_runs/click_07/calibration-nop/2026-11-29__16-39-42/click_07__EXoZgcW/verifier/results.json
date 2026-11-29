@@ -1,0 +1,48 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 30,
+    "passed": 0,
+    "failing": [
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_failure_diagnostics",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_invalid_type_bool[False]",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_invalid_type_bool[True]",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_invalid_type_non_int[0.0]",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_invalid_type_non_int[0]",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_invalid_type_non_int[None]",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_invalid_type_non_int[bad_val3]",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_success_custom_code",
+      "/tests/feature/test_assert_helpers.py::test_assert_exit_code_success_default",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_aggregates_all_failures",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_chaining_success",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_contains_string_and_sequence",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_all_none",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_invalid_stream",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_invalid_types[kwargs0]",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_invalid_types[kwargs1]",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_invalid_types[kwargs2]",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_invalid_types[kwargs3]",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_invalid_types[kwargs4]",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_eager_validation_pattern_with_flags",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_excludes_string_and_sequence",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_matches_str_and_pattern",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_stream_selection",
+      "/tests/feature/test_assert_helpers.py::test_assert_output_validation_order",
+      "/tests/feature/test_assert_helpers.py::test_empty_streams_formatting",
+      "/tests/feature/test_assert_helpers.py::test_exception_diagnostics_exception_only",
+      "/tests/feature/test_assert_helpers.py::test_exception_diagnostics_no_exception",
+      "/tests/feature/test_assert_helpers.py::test_exception_diagnostics_with_exc_info_tuple",
+      "/tests/feature/test_assert_helpers.py::test_invalid_regex_str_raises_re_error",
+      "/tests/feature/test_assert_helpers.py::test_partial_failure_reports_all_failures"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2356,
+    "broken": 3,
+    "failing": [
+      "tests/test_utils/test__detect_program_name.py::test_detect_program_name[\\\\foo\\\\bar\\\\example.py-None-example.py]",
+      "tests/test_utils/test__detect_program_name.py::test_detect_program_name[example\\\\__main__.py-example-python -m example]",
+      "tests/test_utils/test__detect_program_name.py::test_detect_program_name[example\\\\cli.py-example-python -m example.cli]"
+    ]
+  }
+}

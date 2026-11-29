@@ -1,0 +1,19 @@
+{
+  "task_dir": "<workspace>\\evidence\\click\\harbor_tasks\\click_00",
+  "oracle": {
+    "mode": "oracle",
+    "reward": 1.0,
+    "solve_exit": 0,
+    "verifier_exit": 0,
+    "log": "$ solve.sh (exit 0)\nReference patch applied.\n\n$ test.sh (exit 0)\n== feature tests ==\n............                                                             [100%]\n12 passed in 0.20s\n\nfail_to_pass: 12/12 passing\npass_to_pass: 2356/2356 still passing\nreward=1.0\n"
+  },
+  "nop": {
+    "mode": "nop",
+    "reward": 0.0,
+    "solve_exit": null,
+    "verifier_exit": 0,
+    "log": "$ test.sh (exit 0)\n== feature tests ==\n\n=================================== ERRORS ====================================\n_____________________ ERROR collecting test_regex_type.py _____________________\nImportError while importing test module '<tmp>\\harbor_trial_egtl93sg\\tests\\feature\\test_regex_type.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n<home>\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\tests\\feature\\test_regex_type.py:4: in <module>\n    from click.types import Regex\nE   ImportError: cannot import name 'Regex' from 'click.types' (<tmp>\\harbor_trial_egtl93sg\\app\\src\\click\\types.py)\n=========================== short test summary info ===========================\nERROR test_regex_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.34s\n\nfail_to_pass: 0/12 passing\npass_to_pass: 2356/2356 still passing\nreward=0.0\n"
+  },
+  "passed": true,
+  "notes": []
+}

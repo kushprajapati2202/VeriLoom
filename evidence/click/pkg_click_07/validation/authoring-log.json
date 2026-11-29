@@ -1,0 +1,192 @@
+{
+  "mode": "llm",
+  "provider": "RecordingProvider",
+  "model": "gemini-4-hydrogen",
+  "attempts": [
+    {
+      "number": 1,
+      "gates": [
+        {
+          "name": "fail_before",
+          "passed": true,
+          "detail": "Feature tests fail on the original code",
+          "log_tail": "\n..\\hidden_tests\\test_assert_helpers.py:290: AttributeError\n___________________ test_invalid_regex_str_raises_re_error ____________________\n\n    def test_invalid_regex_str_raises_re_error():\n        result = make_result(output_bytes=b\"hello\\n\")\n        with pytest.raises(re.error):\n>           result.assert_output(matches=\"[unclosed\")\n            ^^^^^^^^^^^^^^^^^^^^\nE           AttributeError: 'Result' object has no attribute 'assert_output'\n\n..\\hidden_tests\\test_assert_helpers.py:300: AttributeError\n__________________ test_partial_failure_reports_all_failures __________________\n\n    def test_partial_failure_reports_all_failures():\n        result = make_result(output_bytes=b\"foo bar baz\\n\")\n    \n        with pytest.raises(AssertionError) as exc_info:\n>           result.assert_output(\n            ^^^^^^^^^^^^^^^^^^^^\n                contains=\"foo\",\n                matches=r\"missing_\\d+\",\n                excludes=\"bar\",\n            )\nE           AttributeError: 'Result' object has no attribute 'assert_output'\n\n..\\hidden_tests\\test_assert_helpers.py:307: AttributeError\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n=========================== short test summary info ===========================\nFAILED ::test_assert_exit_code_success_default - AttributeError: 'Result' obj...\nFAILED ::test_assert_exit_code_success_custom_code - AttributeError: 'Result'...\nFAILED ::test_assert_exit_code_invalid_type_bool[True] - AttributeError: 'Res...\nFAILED ::test_assert_exit_code_invalid_type_bool[False] - AttributeError: 'Re...\nFAILED ::test_assert_exit_code_invalid_type_non_int[0] - AttributeError: 'Res...\nFAILED ::test_assert_exit_code_invalid_type_non_int[None] - AttributeError: '...\nFAILED ::test_assert_exit_code_invalid_type_non_int[0.0] - AttributeError: 'R...\nFAILED ::test_assert_exit_code_invalid_type_non_int[bad_val3] - AttributeErro...\nFAILED ::test_assert_exit_code_failure_diagnostics - AttributeError: 'Result'...\nFAILED ::test_assert_output_contains_string_and_sequence - AttributeError: 'R...\nFAILED ::test_assert_output_matches_str_and_pattern - AttributeError: 'Result...\nFAILED ::test_assert_output_excludes_string_and_sequence - AttributeError: 'R...\nFAILED ::test_assert_output_stream_selection - AttributeError: 'Result' objec...\nFAILED ::test_assert_output_chaining_success - AttributeError: 'Result' objec...\nFAILED ::test_assert_output_eager_validation_all_none - AttributeError: 'Resu...\nFAILED ::test_assert_output_eager_validation_invalid_stream - AttributeError:...\nFAILED ::test_assert_output_eager_validation_pattern_with_flags - AttributeEr...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs0] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs1] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs2] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs3] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs4] - Attribu...\nFAILED ::test_assert_output_aggregates_all_failures - AttributeError: 'Result...\nFAILED ::test_assert_output_validation_order - AttributeError: 'Result' objec...\nFAILED ::test_exception_diagnostics_with_exc_info_tuple - AttributeError: 'Re...\nFAILED ::test_exception_diagnostics_exception_only - AttributeError: 'Result'...\nFAILED ::test_exception_diagnostics_no_exception - AttributeError: 'Result' o...\nFAILED ::test_empty_streams_formatting - AttributeError: 'Result' object has ...\nFAILED ::test_invalid_regex_str_raises_re_error - AttributeError: 'Result' ob...\nFAILED ::test_partial_failure_reports_all_failures - AttributeError: 'Result'...\n30 failed in 0.62s"
+        },
+        {
+          "name": "pass_after",
+          "passed": true,
+          "detail": "All feature tests pass with the reference implementation",
+          "log_tail": "..............................                                           [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n30 passed in 0.31s"
+        },
+        {
+          "name": "regression",
+          "passed": true,
+          "detail": "all 2356 existing tests in 43 file(s) still pass",
+          "log_tail": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss....................................... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n2356 passed, 102 skipped, 31000 deselected, 1 xfailed in 6.90s"
+        },
+        {
+          "name": "mutation",
+          "passed": false,
+          "detail": "3/4 valid mutants killed; survived: MUT-004 (Stop checking assertion conditions after the first failure in assert_output instead of aggregating failures)",
+          "log_tail": "MUT-004: your tests still PASS when\n--- find\nfor sub in contains_list:\n            if sub not in target_text:\n                failures.append(f\"Expected substring {sub!r} not found in {stream}.\")\n+++ replace\nfor sub in contains_list:\n            if sub not in target_text:\n                failures.append(f\"Expected substring {sub!r} not found in {stream}.\")\n                break\nAdd a test whose expected result differs between these two versions (e.g. an input exactly at the boundary or the case the faulty line mishandles)."
+        },
+        {
+          "name": "clarity",
+          "passed": true,
+          "detail": "Every asserted literal is stated in the task",
+          "log_tail": ""
+        }
+      ],
+      "passed": false,
+      "error": null
+    },
+    {
+      "number": 2,
+      "gates": [
+        {
+          "name": "fail_before",
+          "passed": true,
+          "detail": "Feature tests fail on the original code",
+          "log_tail": "\n..\\hidden_tests\\test_assert_helpers.py:292: AttributeError\n___________________ test_invalid_regex_str_raises_re_error ____________________\n\n    def test_invalid_regex_str_raises_re_error():\n        result = make_result(output_bytes=b\"hello\\n\")\n        with pytest.raises(re.error):\n>           result.assert_output(matches=\"[unclosed\")\n            ^^^^^^^^^^^^^^^^^^^^\nE           AttributeError: 'Result' object has no attribute 'assert_output'\n\n..\\hidden_tests\\test_assert_helpers.py:302: AttributeError\n__________________ test_partial_failure_reports_all_failures __________________\n\n    def test_partial_failure_reports_all_failures():\n        result = make_result(output_bytes=b\"foo bar baz\\n\")\n    \n        with pytest.raises(AssertionError) as exc_info:\n>           result.assert_output(\n            ^^^^^^^^^^^^^^^^^^^^\n                contains=\"foo\",\n                matches=r\"missing_\\d+\",\n                excludes=\"bar\",\n            )\nE           AttributeError: 'Result' object has no attribute 'assert_output'\n\n..\\hidden_tests\\test_assert_helpers.py:309: AttributeError\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n=========================== short test summary info ===========================\nFAILED ::test_assert_exit_code_success_default - AttributeError: 'Result' obj...\nFAILED ::test_assert_exit_code_success_custom_code - AttributeError: 'Result'...\nFAILED ::test_assert_exit_code_invalid_type_bool[True] - AttributeError: 'Res...\nFAILED ::test_assert_exit_code_invalid_type_bool[False] - AttributeError: 'Re...\nFAILED ::test_assert_exit_code_invalid_type_non_int[0] - AttributeError: 'Res...\nFAILED ::test_assert_exit_code_invalid_type_non_int[None] - AttributeError: '...\nFAILED ::test_assert_exit_code_invalid_type_non_int[0.0] - AttributeError: 'R...\nFAILED ::test_assert_exit_code_invalid_type_non_int[bad_val3] - AttributeErro...\nFAILED ::test_assert_exit_code_failure_diagnostics - AttributeError: 'Result'...\nFAILED ::test_assert_output_contains_string_and_sequence - AttributeError: 'R...\nFAILED ::test_assert_output_matches_str_and_pattern - AttributeError: 'Result...\nFAILED ::test_assert_output_excludes_string_and_sequence - AttributeError: 'R...\nFAILED ::test_assert_output_stream_selection - AttributeError: 'Result' objec...\nFAILED ::test_assert_output_chaining_success - AttributeError: 'Result' objec...\nFAILED ::test_assert_output_eager_validation_all_none - AttributeError: 'Resu...\nFAILED ::test_assert_output_eager_validation_invalid_stream - AttributeError:...\nFAILED ::test_assert_output_eager_validation_pattern_with_flags - AttributeEr...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs0] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs1] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs2] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs3] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs4] - Attribu...\nFAILED ::test_assert_output_aggregates_all_failures - AttributeError: 'Result...\nFAILED ::test_assert_output_validation_order - AttributeError: 'Result' objec...\nFAILED ::test_exception_diagnostics_with_exc_info_tuple - AttributeError: 'Re...\nFAILED ::test_exception_diagnostics_exception_only - AttributeError: 'Result'...\nFAILED ::test_exception_diagnostics_no_exception - AttributeError: 'Result' o...\nFAILED ::test_empty_streams_formatting - AttributeError: 'Result' object has ...\nFAILED ::test_invalid_regex_str_raises_re_error - AttributeError: 'Result' ob...\nFAILED ::test_partial_failure_reports_all_failures - AttributeError: 'Result'...\n30 failed in 0.62s"
+        },
+        {
+          "name": "pass_after",
+          "passed": true,
+          "detail": "All feature tests pass with the reference implementation",
+          "log_tail": "..............................                                           [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n30 passed in 0.30s"
+        },
+        {
+          "name": "regression",
+          "passed": true,
+          "detail": "all 2356 existing tests in 43 file(s) still pass",
+          "log_tail": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss....................................... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n2356 passed, 102 skipped, 31000 deselected, 1 xfailed in 6.97s"
+        },
+        {
+          "name": "mutation",
+          "passed": true,
+          "detail": "4/4 valid mutants killed",
+          "log_tail": ""
+        },
+        {
+          "name": "clarity",
+          "passed": true,
+          "detail": "Every asserted literal is stated in the task",
+          "log_tail": ""
+        }
+      ],
+      "passed": true,
+      "error": null
+    }
+  ],
+  "rejected_specifications": [],
+  "final_gates": {
+    "gates": [
+      {
+        "name": "fail_before",
+        "passed": true,
+        "detail": "Feature tests fail on the original code",
+        "log_tail": "\n..\\hidden_tests\\test_assert_helpers.py:292: AttributeError\n___________________ test_invalid_regex_str_raises_re_error ____________________\n\n    def test_invalid_regex_str_raises_re_error():\n        result = make_result(output_bytes=b\"hello\\n\")\n        with pytest.raises(re.error):\n>           result.assert_output(matches=\"[unclosed\")\n            ^^^^^^^^^^^^^^^^^^^^\nE           AttributeError: 'Result' object has no attribute 'assert_output'\n\n..\\hidden_tests\\test_assert_helpers.py:302: AttributeError\n__________________ test_partial_failure_reports_all_failures __________________\n\n    def test_partial_failure_reports_all_failures():\n        result = make_result(output_bytes=b\"foo bar baz\\n\")\n    \n        with pytest.raises(AssertionError) as exc_info:\n>           result.assert_output(\n            ^^^^^^^^^^^^^^^^^^^^\n                contains=\"foo\",\n                matches=r\"missing_\\d+\",\n                excludes=\"bar\",\n            )\nE           AttributeError: 'Result' object has no attribute 'assert_output'\n\n..\\hidden_tests\\test_assert_helpers.py:309: AttributeError\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n=========================== short test summary info ===========================\nFAILED ::test_assert_exit_code_success_default - AttributeError: 'Result' obj...\nFAILED ::test_assert_exit_code_success_custom_code - AttributeError: 'Result'...\nFAILED ::test_assert_exit_code_invalid_type_bool[True] - AttributeError: 'Res...\nFAILED ::test_assert_exit_code_invalid_type_bool[False] - AttributeError: 'Re...\nFAILED ::test_assert_exit_code_invalid_type_non_int[0] - AttributeError: 'Res...\nFAILED ::test_assert_exit_code_invalid_type_non_int[None] - AttributeError: '...\nFAILED ::test_assert_exit_code_invalid_type_non_int[0.0] - AttributeError: 'R...\nFAILED ::test_assert_exit_code_invalid_type_non_int[bad_val3] - AttributeErro...\nFAILED ::test_assert_exit_code_failure_diagnostics - AttributeError: 'Result'...\nFAILED ::test_assert_output_contains_string_and_sequence - AttributeError: 'R...\nFAILED ::test_assert_output_matches_str_and_pattern - AttributeError: 'Result...\nFAILED ::test_assert_output_excludes_string_and_sequence - AttributeError: 'R...\nFAILED ::test_assert_output_stream_selection - AttributeError: 'Result' objec...\nFAILED ::test_assert_output_chaining_success - AttributeError: 'Result' objec...\nFAILED ::test_assert_output_eager_validation_all_none - AttributeError: 'Resu...\nFAILED ::test_assert_output_eager_validation_invalid_stream - AttributeError:...\nFAILED ::test_assert_output_eager_validation_pattern_with_flags - AttributeEr...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs0] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs1] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs2] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs3] - Attribu...\nFAILED ::test_assert_output_eager_validation_invalid_types[kwargs4] - Attribu...\nFAILED ::test_assert_output_aggregates_all_failures - AttributeError: 'Result...\nFAILED ::test_assert_output_validation_order - AttributeError: 'Result' objec...\nFAILED ::test_exception_diagnostics_with_exc_info_tuple - AttributeError: 'Re...\nFAILED ::test_exception_diagnostics_exception_only - AttributeError: 'Result'...\nFAILED ::test_exception_diagnostics_no_exception - AttributeError: 'Result' o...\nFAILED ::test_empty_streams_formatting - AttributeError: 'Result' object has ...\nFAILED ::test_invalid_regex_str_raises_re_error - AttributeError: 'Result' ob...\nFAILED ::test_partial_failure_reports_all_failures - AttributeError: 'Result'...\n30 failed in 0.62s"
+      },
+      {
+        "name": "pass_after",
+        "passed": true,
+        "detail": "All feature tests pass with the reference implementation",
+        "log_tail": "..............................                                           [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n30 passed in 0.30s"
+      },
+      {
+        "name": "regression",
+        "passed": true,
+        "detail": "all 2356 existing tests in 43 file(s) still pass",
+        "log_tail": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss....................................... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: <tmp>\\veriloom_sandbox_ey8xf5ps\\junit.xml -\n2356 passed, 102 skipped, 31000 deselected, 1 xfailed in 6.97s"
+      },
+      {
+        "name": "mutation",
+        "passed": true,
+        "detail": "4/4 valid mutants killed",
+        "log_tail": ""
+      },
+      {
+        "name": "clarity",
+        "passed": true,
+        "detail": "Every asserted literal is stated in the task",
+        "log_tail": ""
+      }
+    ],
+    "mutants": [
+      {
+        "id": "MUT-001",
+        "description": "Omit boolean check on expected_code in assert_exit_code, allowing True/False as integer exit codes",
+        "fault_type": "condition_omission",
+        "status": "KILLED",
+        "detail": ""
+      },
+      {
+        "id": "MUT-002",
+        "description": "Raise TypeError instead of ValueError when all check parameters of assert_output are None",
+        "fault_type": "value_corruption",
+        "status": "KILLED",
+        "detail": ""
+      },
+      {
+        "id": "MUT-003",
+        "description": "Omit flags != 0 check for compiled re.Pattern in assert_output",
+        "fault_type": "condition_omission",
+        "status": "KILLED",
+        "detail": ""
+      },
+      {
+        "id": "MUT-004",
+        "description": "Stop checking assertion conditions after the first failure in assert_output instead of aggregating failures",
+        "fault_type": "boundary_shift",
+        "status": "KILLED",
+        "detail": ""
+      }
+    ],
+    "regression_targets": [
+      "tests/test_abort_interrupt.py",
+      "tests/test_arguments.py",
+      "tests/test_basic.py",
+      "tests/test_chain.py",
+      "tests/test_command_decorators.py",
+      "tests/test_commands.py",
+      "tests/test_compat.py",
+      "tests/test_context.py",
+      "tests/test_custom_classes.py",
+      "tests/test_defaults.py",
+      "tests/test_deprecations.py",
+      "tests/test_exceptions/test_FileError.py",
+      "tests/test_formatting.py",
+      "tests/test_imports.py",
+      "tests/test_info_dict.py",
+      "tests/test_normalization.py",
+      "tests/test_options.py",
+      "tests/test_parser.py",
+      "tests/test_shell_completion.py",
+      "tests/test_stream_lifecycle.py",
+      "tests/test_termui.py",
+      "tests/test_testing.py",
+      "tests/test_types/test_Choice.py",
+      "tests/test_types/test_File.py",
+      "tests/test_types/test_FloatRange.py",
+      "tests/test_types/test_FuncParamType.py",
+      "tests/test_types/test_IntRange.py",
+      "tests/test_types/test_ParamType.py",
+      "tests/test_types/test_Path.py",
+      "tests/test_types/test_convert_type.py",
+      "tests/test_utils/test_KeepOpenFile.py",
+      "tests/test_utils/test_LazyFile.py",
+      "tests/test_utils/test__detect_program_name.py",
+      "tests/test_utils/test__expand_args.py",
+      "tests/test_utils/test_confirm.py",
+      "tests/test_utils/test_echo.py",
+      "tests/test_utils/test_echo_via_pager.py",
+      "tests/test_utils/test_format_filename.py",
+      "tests/test_utils/test_make_default_short_help.py",
+      "tests/test_utils/test_open_file.py",
+      "tests/test_utils/test_prompt.py",
+      "tests/test_utils/test_sentinel.py",
+      "tests/test_utils/test_style.py"
+    ],
+    "baseline_failing_files": []
+  }
+}

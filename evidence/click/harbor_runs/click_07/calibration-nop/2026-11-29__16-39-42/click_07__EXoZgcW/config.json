@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "evidence/click/harbor_tasks/click_07"
+    },
+    "trial_name": "click_07__EXoZgcW",
+    "trials_dir": "evidence/click/harbor_runs/click_07/calibration-nop/2026-11-29__16-39-42",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "edeae133-3ab6-4608-ab2f-a907684d83d8"
+}

@@ -1,0 +1,66 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -623,3 +623,63 @@
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def error_handler(
++    exception_type: type[BaseException] | tuple[type[BaseException], ...],
++    exit_code: int = 1,
++    message: str | None = None,
++    echo_error: bool = True,
++) -> t.Callable[[FC], FC]:
++    """Decorator to intercept specified exception types raised by a command
++    callback or function, format an error message, and exit with a given exit code.
++    """
++
++    def _is_exc_class(cls: t.Any) -> bool:
++        return isinstance(cls, type) and issubclass(cls, BaseException)
++
++    if isinstance(exception_type, tuple):
++        if not all(_is_exc_class(x) for x in exception_type):
++            raise TypeError(
++                "exception_type must be a subclass of BaseException or a tuple of such classes"
++            )
++    elif not _is_exc_class(exception_type):
++        raise TypeError(
++            "exception_type must be a subclass of BaseException or a tuple of such classes"
++        )
++
++    def decorator(target: FC) -> FC:
++        def wrap_callable(f: _AnyCallable) -> _AnyCallable:
++            def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:
++                try:
++                    return f(*args, **kwargs)
++                except exception_type as exc:
++                    if echo_error:
++                        if message is None:
++                            exc_str = str(exc)
++                            if exc_str:
++                                err_msg = f"Error: {exc_str}"
++                            else:
++                                err_msg = f"Error: {exc.__class__.__name__}"
++                        else:
++                            err_msg = message.format(
++                                e=exc, err=exc, exception=exc
++                            )
++                        echo(err_msg, err=True)
++
++                    ctx = get_current_context(silent=True)
++                    if ctx is not None:
++                        ctx.exit(exit_code)
++                    else:
++                        raise SystemExit(exit_code)
++
++            return update_wrapper(wrapper, f)
++
++        if isinstance(target, Command):
++            if target.callback is not None:
++                target.callback = wrap_callable(target.callback)
++            return target
++
++        return t.cast(FC, wrap_callable(target))
++
++    return decorator

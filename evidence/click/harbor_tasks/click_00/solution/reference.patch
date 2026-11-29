@@ -1,0 +1,68 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -905,6 +906,57 @@
+ 
+     def __repr__(self) -> str:
+         return "UUID"
++
++
++class Regex(ParamType[str, str]):
++    """A type that validates a value against a regular expression.
++
++    :param pattern: The regular expression pattern to match.
++    :param flags: Regular expression flags to use when compiling the
++        pattern.
++    :param error_message: A custom error message to use if the value
++        does not match the pattern.
++
++    .. versionadded:: 8.5.0
++    """
++
++    name = "regex"
++
++    def __init__(
++        self,
++        pattern: str | t.Pattern[str],
++        flags: int = 0,
++        error_message: str | None = None,
++    ) -> None:
++        if isinstance(pattern, str):
++            self.pattern = re.compile(pattern, flags)
++        else:
++            self.pattern = pattern
++
++        self.error_message = error_message
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> str:
++        if value is None:
++            return None
++
++        str_value = str(value)
++
++        if self.pattern.match(str_value) is not None:
++            return str_value
++
++        if self.error_message is not None:
++            msg = self.error_message
++        else:
++            msg = _("Value '{value}' does not match the pattern '{pattern}'.").format(
++                value=value, pattern=self.pattern.pattern
++            )
++
++        self.fail(msg, param, ctx)
++
++    def __repr__(self) -> str:
++        return f"Regex({self.pattern.pattern!r})"
+ 
+ 
+ class FileInfoDict(ParamTypeInfoDict):

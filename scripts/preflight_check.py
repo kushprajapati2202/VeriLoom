@@ -32,11 +32,11 @@ def main():
         ("CLI Top-Level Entrypoint", [sys.executable, "-m", "veriloom", "--help"]),
         ("Repository Inspection", [sys.executable, "-m", "veriloom", "inspect", "."]),
         ("Opportunity Discovery", [sys.executable, "-m", "veriloom", "opportunities", "."]),
-        ("Sample Package Replay & SHA-256 Checksums", [sys.executable, "scripts/replay_package.py", "--package", "examples/sample_packages/pkg_task_48e3bf"]),
+        ("Sample Package Replay & SHA-256 Checksums", [sys.executable, "scripts/replay_package.py", "--package", "tests/fixtures/pkg_task_48e3bf"]),
         ("AI Benchmark Evaluation Harness (Valid Solution)", [
             sys.executable, "-m", "veriloom", "benchmark",
-            "--package", "examples/sample_packages/pkg_task_48e3bf",
-            "--solution", "examples/sample_packages/pkg_task_48e3bf/reference/implementation.patch",
+            "--package", "tests/fixtures/pkg_task_48e3bf",
+            "--solution", "tests/fixtures/pkg_task_48e3bf/reference/implementation.patch",
             "--model", "preflight-agent"
         ]),
         ("FastAPI REST Endpoints & Dashboard", [sys.executable, "-m", "pytest", "tests/test_api_endpoints.py", "-q"]),

@@ -77,3 +77,11 @@ scripts/*narration*.py
 *.webm
 *.mp4
 demo_out/
+
+# Target repositories and their isolated test environments
+.veriloom/
+.venvs/
+target_repos/
+
+# Parallel worker scratch output (merged into evidence/click by scripts/merge_evidence.py)
+evidence/click_w*/

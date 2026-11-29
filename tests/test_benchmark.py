@@ -13,7 +13,7 @@ import pytest
 from veriloom.benchmark import BenchmarkRunner, EvaluationVerdict, FailureCategory
 
 ROOT = Path(__file__).resolve().parent.parent
-PKG = ROOT / "examples" / "sample_packages" / "shopcart" / "pkg_task_eaf600"  # product lifecycle task
+PKG = ROOT / "tests" / "fixtures" / "shopcart" / "pkg_task_eaf600"  # product lifecycle task
 
 
 @pytest.fixture(scope="module")

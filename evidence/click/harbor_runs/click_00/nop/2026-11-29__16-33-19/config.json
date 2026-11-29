@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/click/harbor_runs/click_00/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "evidence/click/harbor_tasks/click_00"
+        }
+    ]
+}

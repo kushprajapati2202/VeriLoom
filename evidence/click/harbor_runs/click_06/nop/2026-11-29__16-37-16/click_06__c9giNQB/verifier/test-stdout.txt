@@ -1,0 +1,116 @@
+== feature tests ==
+/feature/test_error_handler.py:28: ImportError
+________________ test_error_handler_uncaught_exception_bubbles _________________
+
+    def test_error_handler_uncaught_exception_bubbles():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:42: ImportError
+________________________ test_error_handler_empty_tuple ________________________
+
+    def test_error_handler_empty_tuple():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:55: ImportError
+____________________ test_error_handler_tuple_of_exceptions ____________________
+
+    def test_error_handler_tuple_of_exceptions():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:77: ImportError
+_______________ test_error_handler_default_message_nonempty_str ________________
+
+    def test_error_handler_default_message_nonempty_str():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:104: ImportError
+_________________ test_error_handler_default_message_empty_str _________________
+
+    def test_error_handler_default_message_empty_str():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:117: ImportError
+________________ test_error_handler_custom_message_placeholders ________________
+
+    def test_error_handler_custom_message_placeholders():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:130: ImportError
+_____________________ test_error_handler_echo_error_false ______________________
+
+    def test_error_handler_echo_error_false():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:146: ImportError
+_______________ test_error_handler_exit_code_default_and_custom ________________
+
+    def test_error_handler_exit_code_default_and_custom():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:161: ImportError
+______________________ test_error_handler_exit_code_zero _______________________
+
+    def test_error_handler_exit_code_zero():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:182: ImportError
+________________ test_error_handler_system_exit_without_context ________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x735142381640>
+
+    def test_error_handler_system_exit_without_context(capsys):
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:196: ImportError
+___________ test_error_handler_decorates_function_preserves_metadata ___________
+
+    def test_error_handler_decorates_function_preserves_metadata():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:211: ImportError
+________________ test_error_handler_decorates_command_instance _________________
+
+    def test_error_handler_decorates_command_instance():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:232: ImportError
+____________________ test_error_handler_stacked_decorators _____________________
+
+    def test_error_handler_stacked_decorators():
+>       from click.decorators import error_handler
+E       ImportError: cannot import name 'error_handler' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/feature/test_error_handler.py:248: ImportError
+=========================== short test summary info ============================
+FAILED test_error_handler.py::test_error_handler_type_error_on_invalid_type
+FAILED test_error_handler.py::test_error_handler_intercepts_matching_exception
+FAILED test_error_handler.py::test_error_handler_uncaught_exception_bubbles
+FAILED test_error_handler.py::test_error_handler_empty_tuple - ImportError: c...
+FAILED test_error_handler.py::test_error_handler_tuple_of_exceptions - Import...
+FAILED test_error_handler.py::test_error_handler_default_message_nonempty_str
+FAILED test_error_handler.py::test_error_handler_default_message_empty_str - ...
+FAILED test_error_handler.py::test_error_handler_custom_message_placeholders
+FAILED test_error_handler.py::test_error_handler_echo_error_false - ImportErr...
+FAILED test_error_handler.py::test_error_handler_exit_code_default_and_custom
+FAILED test_error_handler.py::test_error_handler_exit_code_zero - ImportError...
+FAILED test_error_handler.py::test_error_handler_system_exit_without_context
+FAILED test_error_handler.py::test_error_handler_decorates_function_preserves_metadata
+FAILED test_error_handler.py::test_error_handler_decorates_command_instance
+FAILED test_error_handler.py::test_error_handler_stacked_decorators - ImportE...
+15 failed in 0.24s
+
+fail_to_pass: 0/15 passing
+pass_to_pass: 2353/2353 still passing
+reward=0.0

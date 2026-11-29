@@ -1,0 +1,43 @@
+{
+  "manifest_version": "1.0.0",
+  "package_id": "pkg_click_00",
+  "task_id": "click_00",
+  "created_at": "2026-11-29T15:20:54.722552Z",
+  "generator_version": "veriloom-ai@1.0.0",
+  "repository": {
+    "name": "repo_click_1d1b26",
+    "pinned_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "branch": "main",
+    "language": "python",
+    "framework": null
+  },
+  "entrypoints": {
+    "specification": "task/specification.json",
+    "reference_patch": "reference/implementation.patch",
+    "feature_tests": "tests/feature/",
+    "regression_tests": "tests/regression/",
+    "validation_report": "validation/validation-report.json",
+    "variation_report": "validation/variation-report.json"
+  },
+  "checksums": {
+    "reference/changed-files.txt": "sha256:8f2fcfbea7965d7651fa52c470659d4e5340395e8f77f33cee6db6d3be2557b8",
+    "reference/implementation.patch": "sha256:03ef82f25c128bc0bee28c05febfc02d1c4e1a1d66d98b107de5be2ac7044787",
+    "repository/source-commit.txt": "sha256:7f37d0128059cc8d563660b9d819b997739be599bc5b7dc61fe9aaa24bbf35da",
+    "task/acceptance-criteria.json": "sha256:66365ac9016ec0e2a30be6c75d247a9112e3b1965f3499b7738f5b733000907a",
+    "task/specification.json": "sha256:075c246dc39a7ef758efb1512df360989c35684918ef3818d3079617d51c38c0",
+    "task/test-plan.json": "sha256:596593d9ed10791fa3b0718a5f2ecd13e4cb94d5eed1a12ac0079587a0d56d4a",
+    "tests/test-to-requirement-map.json": "sha256:8b1469673acb6b853c0e3a19bc4d3a5460871445dbfafe7427e3c0b5ba71f460",
+    "tests/feature/test_regex_type.py": "sha256:2590e2de5d877b6c54d5a34d986263f7b989f74c8ec1647082b76be8c011fac5",
+    "validation/authoring-log.json": "sha256:2fbdf7ecab710ffabcc22ca032df5c8b5a51cc51b02568e601df4681bcb9b605",
+    "validation/mutation-results.json": "sha256:c3fe1416fff7ae0cc75b758c21ee474e099e0ff6563119797d76a41250df81ef",
+    "validation/validation-report.json": "sha256:9be3441fc3232a7679aa3936939a5becafcc999a975eb9ca68fb9bc76ae9a10a",
+    "validation/variation-report.json": "sha256:40c9a99f342dcef90e7ac79d164a9bebefd67497b55a638476e920da88db4034"
+  },
+  "verdict": {
+    "status": "VALIDATED",
+    "reference_solution_passes": true,
+    "regression_free": true,
+    "mutation_score_pct": 100.0,
+    "meaningful_variation_confirmed": true
+  }
+}

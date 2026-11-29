@@ -1,0 +1,34 @@
+[
+  {
+    "id": "REQ-001",
+    "statement": "Implement a `Regex` class inheriting from `ParamType[str, str]` with a constructor that accepts a pattern, optional flags, and an optional custom error message.",
+    "acceptance_criteria": [
+      "The class `Regex` exists in `src/click/types.py`.",
+      "The constructor signature is `__init__(self, pattern: str | t.Pattern[str], flags: int = 0, error_message: t.Optional[str] = None)`.",
+      "The class attribute `name` is set to `'regex'`.",
+      "If a string pattern is provided, it is compiled using `re.compile(pattern, flags)` during initialization."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-002",
+    "statement": "Override the `convert` method to validate the input value against the compiled regular expression.",
+    "acceptance_criteria": [
+      "If `value` is `None`, `convert` returns `None`.",
+      "Validation is performed using the `match()` method of the compiled pattern (matching from the start of the string).",
+      "If the value matches the pattern, `convert` returns the value as a string.",
+      "If the value does not match, `convert` raises `click.exceptions.BadParameter`."
+    ],
+    "priority": "must"
+  },
+  {
+    "id": "REQ-003",
+    "statement": "Provide descriptive error messages when validation fails, supporting both default and custom messages.",
+    "acceptance_criteria": [
+      "If `error_message` was provided to the constructor, it is used as the exception message.",
+      "If no `error_message` was provided, the default message must follow the format: \"Value '{value}' does not match the pattern '{pattern}'.\"",
+      "The error message must be passed to the `BadParameter` exception."
+    ],
+    "priority": "must"
+  }
+]

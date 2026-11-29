@@ -1,0 +1,14 @@
+[
+  "/tests/feature/test_regex_type.py::test_regex_convert_failure",
+  "/tests/feature/test_regex_type.py::test_regex_convert_match_start",
+  "/tests/feature/test_regex_type.py::test_regex_convert_none",
+  "/tests/feature/test_regex_type.py::test_regex_convert_success",
+  "/tests/feature/test_regex_type.py::test_regex_custom_error_message",
+  "/tests/feature/test_regex_type.py::test_regex_default_error_message",
+  "/tests/feature/test_regex_type.py::test_regex_empty_string",
+  "/tests/feature/test_regex_type.py::test_regex_initialization",
+  "/tests/feature/test_regex_type.py::test_regex_name_attribute",
+  "/tests/feature/test_regex_type.py::test_regex_non_string_input",
+  "/tests/feature/test_regex_type.py::test_regex_precompiled_with_flags",
+  "/tests/feature/test_regex_type.py::test_regex_repr"
+]

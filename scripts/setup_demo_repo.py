@@ -1,7 +1,7 @@
 """Materialise a demo target repository as a git repo with a reproducible commit SHA.
 
 VeriLoom pins every task to a commit, and the sandbox extracts that commit with
-`git archive`. The demo sources live in examples/target_repos/<name> as plain files;
+`git archive`. The demo sources live in tests/fixtures/target_repos/<name> as plain files;
 this script copies them out and commits them with fixed author/date so the SHA is
 identical on every machine.
 
@@ -36,11 +36,11 @@ def git(dest: Path, *args: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("name", help="directory under examples/target_repos")
+    ap.add_argument("name", help="directory under tests/fixtures/target_repos")
     ap.add_argument("--dest", default=None, help="output path (default: test_repos/<name>)")
     args = ap.parse_args()
 
-    src = ROOT / "examples" / "target_repos" / args.name
+    src = ROOT / "tests" / "fixtures" / "target_repos" / args.name
     if not src.is_dir():
         print(f"no such demo repo: {src}", file=sys.stderr)
         return 1
